@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MARKET">
+  <title>MARKET</title>
+  <!-- Black rounded square: obsidian, the same ink as the site's dark bars. -->
+  <rect x="2" y="2" width="60" height="60" rx="13.5" fill="#0B0C0E" />
+  <!-- The letter M — its two stems are the sides of a shopping cart. -->
+  <path
+    d="M16.5 39.5 V14.5 L32 29 L47.5 14.5 V39.5"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="8.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- …and the two wheels underneath it. -->
+  <circle cx="20.5" cy="49.5" r="3.7" fill="#FFFFFF" />
+  <circle cx="43.5" cy="49.5" r="3.7" fill="#FFFFFF" />
+</svg>

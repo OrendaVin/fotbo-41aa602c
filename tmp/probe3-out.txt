@@ -1,0 +1,233 @@
+
+### order (no mobile image)
+ {
+ "status": 201,
+ "n": "TBN-100001",
+ "total": 150,
+ "mobile": false,
+ "topKeys": [
+  "now",
+  "timezone",
+  "order",
+  "payment",
+  "accessToken",
+  "reused"
+ ],
+ "accessToken": "e08b2325acb7177a0e2db41f5b12af3e0c6c8026fb138899"
+}
+
+### receipt upload
+ {
+ "status": 200,
+ "receipt": true
+}
+
+### receipt wrong type
+ {
+ "status": 400,
+ "error": "Формат не підтримується. Прикріпіть JPG, JPEG, PNG або PDF"
+}
+
+### queue row
+ {
+ "id": "pb:89e72dde-bdf1-4e22-8a1c-9d5909cbbc28",
+ "hasReceipt": true,
+ "amount": 150,
+ "source": "banner_order"
+}
+
+### receipt file (admin)
+ {
+ "status": 200,
+ "type": "image/png"
+}
+
+### receipt file (guest)
+ {
+ "status": 401
+}
+
+### tv price +100
+ {
+ "status": 200,
+ "terms": [
+  [
+   1,
+   250
+  ],
+  [
+   2,
+   380
+  ],
+  [
+   3,
+   500
+  ],
+  [
+   4,
+   620
+  ],
+  [
+   5,
+   740
+  ],
+  [
+   15,
+   1800
+  ],
+  [
+   30,
+   3300
+  ]
+ ]
+}
+
+### vip untouched
+ [
+ [
+  3,
+  79
+ ],
+ [
+  7,
+  149
+ ],
+ [
+  14,
+  249
+ ],
+ [
+  30,
+  449
+ ]
+]
+
+### old order keeps price
+ {
+ "total": 150
+}
+
+### disable 2 days
+ {
+ "status": 200
+}
+
+### offer terms
+ [
+ [
+  1,
+  250
+ ],
+ [
+  3,
+  500
+ ],
+ [
+  4,
+  620
+ ],
+ [
+  5,
+  740
+ ],
+ [
+  15,
+  1800
+ ],
+ [
+  30,
+  3300
+ ]
+]
+
+### buy disabled term
+ {
+ "status": 400,
+ "error": "Цей строк зараз не продається. Доступні: 1 день, 3 дні, 4 дні, 5 днів, 15 днів, 30 днів."
+}
+
+### service off
+ {
+ "status": 200,
+ "enabled": false
+}
+
+### buy with service off
+ {
+ "status": 400,
+ "error": "Тов-баннер зараз не продається — спробуйте пізніше."
+}
+
+### offer with service off
+ {
+ "onSale": false,
+ "terms": 7
+}
+
+### promo
+ {
+ "status": 201,
+ "id": "2ecb49b5-5141-4828-83d9-45ae0e6c31c4",
+ "badge": "−200 ₴"
+}
+
+### quote promo on
+ {
+ "base": 250,
+ "final": 50,
+ "ends": "до 29 лист. 2026, 06:38"
+}
+
+### pause promo
+ {
+ "status": 200,
+ "st": "paused"
+}
+
+### quote paused
+ {
+ "base": 250,
+ "final": 250,
+ "promo": ""
+}
+
+### resume
+ {
+ "status": 200,
+ "st": "active"
+}
+
+### extend
+ {
+ "status": 200,
+ "ends": "2026-12-02T04:38:58.941Z"
+}
+
+### end early
+ {
+ "status": 200,
+ "st": "ended"
+}
+
+### quote after end
+ {
+ "final": 250,
+ "promo": ""
+}
+
+### expiry journal rows after two reads
+ {
+ "first": 1,
+ "second": 1
+}
+
+uploads added: []
+receipts added: [ '1795919937949-9e1c853f.png' ]
+file:///workspace/tmp/audit-probe3.mjs:211
+  for (const f of readdirSync('storage/receipts')) if (!receiptsBefore.includes(f)) require('fs').unlinkSync(`storage/receipts/${f}`)
+                                                                                    ^
+
+ReferenceError: require is not defined in ES module scope, you can use import instead
+    at file:///workspace/tmp/audit-probe3.mjs:211:85
+
+Node.js v20.20.2

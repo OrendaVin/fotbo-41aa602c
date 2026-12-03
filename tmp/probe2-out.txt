@@ -1,0 +1,172 @@
+admin 200 true
+
+### register
+ {
+ "status": 201,
+ "user": "930df098-c5d8-4905-99ea-24dd6f303ef9"
+}
+
+### user order
+ {
+ "status": 201,
+ "number": "TBN-100001",
+ "userId": "930df098-c5d8-4905-99ea-24dd6f303ef9",
+ "total": 640
+}
+
+### duplicate submit
+ {
+ "status": 200,
+ "reused": true,
+ "number": "TBN-100001",
+ "count": 1
+}
+
+### me/banner-orders
+ [
+ {
+  "n": "TBN-100001",
+  "st": "pending_payment",
+  "pay": "unpaid"
+ }
+]
+
+### me/ads
+ {
+ "status": 200,
+ "orders": [
+  {
+   "n": "TBN-100001",
+   "pay": "unpaid",
+   "place": "none"
+  }
+ ]
+}
+
+### foreign order access
+ {
+ "status": 404,
+ "error": "Замовлення не знайдено"
+}
+
+### guest status lookup wrong contact
+ 404
+
+### guest status lookup right contact
+ 200
+
+### telegram outbox after order (all mutes off)
+ 3
+
+### admin notifications after order
+ 12
+
+### payments queue
+ {
+ "status": 200,
+ "keys": [
+  "now",
+  "timezone",
+  "payments",
+  "summary",
+  "totals",
+  "facets"
+ ],
+ "count": 1,
+ "first": {
+  "id": "pb:0b16b8ec-d903-43db-aa37-b860a98074e4",
+  "amount": 640,
+  "receipt": false
+ }
+}
+match payment id pb:0b16b8ec-d903-43db-aa37-b860a98074e4
+
+### reject without reason
+ {
+ "status": 400,
+ "error": "Вкажіть причину відхилення — покупець має знати, чому ні"
+}
+
+### confirm via payments
+ {
+ "status": 200,
+ "decided": "confirmed"
+}
+
+### public banner after confirm
+ {
+ "id": "5ec39b54-2f98-4b90-8577-616bfe0d21bd",
+ "endsAt": "2026-12-04T02:36:56.177Z",
+ "mobile": "/uploads/1794154711606-6f2388e3.jpg"
+}
+
+### orders after confirm
+ [
+ {
+  "n": "TBN-100001",
+  "st": "active",
+  "paid": true,
+  "banner": "5ec39b54-2f98-4b90-8577-616bfe0d21bd"
+ }
+]
+
+### banner rows
+ 1
+
+### snapshots
+ 1
+
+### pause
+ {
+ "status": 200
+}
+
+### public banner while paused
+ null
+
+### resume
+ {
+ "status": 200,
+ "banner": true
+}
+
+### double confirm
+ {
+ "status": 400,
+ "error": "Цей платіж уже опрацьовано"
+}
+
+### resume unpaid
+ {
+ "status": 400,
+ "error": "Оплату ще не підтверджено — відновлювати нічого"
+}
+
+### telegram outbox total
+ [
+ {
+  "type": "banner_order",
+  "status": "queued"
+ },
+ {
+  "type": "banner_paid",
+  "status": "queued"
+ },
+ {
+  "type": "user_registered",
+  "status": "queued"
+ },
+ {
+  "type": "banner_order",
+  "status": "queued"
+ },
+ {
+  "type": "user_registered",
+  "status": "queued"
+ }
+]
+
+### user notifications
+ 6
+
+restored: true

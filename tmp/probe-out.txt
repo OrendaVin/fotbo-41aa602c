@@ -1,0 +1,402 @@
+captcha 200 {
+  id: '8010164f-8730-4830-bba7-05a286d3a3a4',
+  question: 'Я не робот',
+  expiresAt: '2026-11-29T02:40:57.235Z'
+}
+login 200 true
+
+### public pricing
+ [
+ "vip",
+ "top",
+ "bump",
+ "highlight",
+ "site_banner",
+ "tv_banner"
+]
+
+### offer before promo
+ {
+ "now": "2026-11-29T02:35:57.845Z",
+ "timezone": "Europe/Kyiv",
+ "sizes": {
+  "desktop": {
+   "width": 1200,
+   "height": 200
+  },
+  "mobile": {
+   "width": 600,
+   "height": 300
+  }
+ },
+ "payment": {
+  "cardNumber": "5355 5714 1684 1005",
+  "cardHolder": "Market",
+  "iban": "",
+  "bank": "",
+  "instructions": "1. Перекажіть суму на картку вище у застосунку вашого банку.\n2. У коментарі до переказу вкажіть код заявки — так ми знайдемо ваш платіж.\n3. Поверніться на сайт і натисніть «Я переказав(ла)». Ми перевіримо надходження і зарахуємо гроші на баланс.",
+  "note": "Зазвичай це займає до 1 хв у робочий час. Якщо гроші не прийшли за добу — напишіть нам.",
+  "enabled": true
+ },
+ "offer": {
+  "serviceKey": "tv_banner",
+  "serviceLabel": "Тов-баннер",
+  "onSale": true,
+  "currency": "UAH",
+  "terms": [
+   {
+    "planId": "tv_banner-1",
+    "days": 1,
+    "durationLabel": "1 день",
+    "basePrice": 150,
+    "basePriceLabel": "150 ₴",
+    "finalPrice": 150,
+    "finalPriceLabel": "150 ₴",
+    "discountAmount": 0,
+    "discountLabel": "0 ₴",
+    "hasDiscount": false,
+    "badge": "",
+    "discountType": "",
+    "discountValue": 0,
+    "promotionId": "",
+    "promotionTitle": "",
+    "promotion": null,
+    "endsAt": "",
+    "endsAtLabel": "",
+    "endsLabel": ""
+   },
+   {
+    "planId": "tv_banner-2",
+    "days": 2,
+    "durationLabel": "2 дні",
+    "basePrice": 280,
+    "basePriceL
+
+### promo created
+ {
+ "status": 201,
+ "id": "fda9139a-b285-46a0-8205-b1619d4bdb5a",
+ "st": "active"
+}
+
+### offer with promo
+ [
+ {
+  "d": 1,
+  "base": 150,
+  "final": 150,
+  "badge": ""
+ },
+ {
+  "d": 2,
+  "base": 280,
+  "final": 280,
+  "badge": ""
+ },
+ {
+  "d": 3,
+  "base": 400,
+  "final": 320,
+  "badge": "−20 %"
+ },
+ {
+  "d": 4,
+  "base": 520,
+  "final": 520,
+  "badge": ""
+ },
+ {
+  "d": 5,
+  "base": 640,
+  "final": 640,
+  "badge": ""
+ },
+ {
+  "d": 15,
+  "base": 1700,
+  "final": 1700,
+  "badge": ""
+ },
+ {
+  "d": 30,
+  "base": 3200,
+  "final": 3200,
+  "badge": ""
+ }
+]
+
+### quote vip (unaffected)
+ {
+ "serviceKey": "vip",
+ "planId": "vip-7",
+ "days": 7,
+ "basePrice": 149,
+ "basePriceLabel": "149 ₴",
+ "finalPrice": 149,
+ "finalPriceLabel": "149 ₴",
+ "discountAmount": 0,
+ "discountLabel": "0 ₴",
+ "hasDiscount": false,
+ "promotionId": "",
+ "promotionTitle": "",
+ "promotion": null,
+ "discountType": "",
+ "discountValue": 0,
+ "badge": "",
+ "endsAt": "",
+ "endsAtLabel": "",
+ "endsLabel": "",
+ "onSale": true,
+ "timezone": "Europe/Kyiv"
+}
+
+### order created
+ {
+ "status": 201,
+ "number": "TBN-100001",
+ "base": 400,
+ "total": 320,
+ "discount": 80,
+ "keys": [
+  "id",
+  "orderNumber",
+  "service",
+  "serviceKey",
+  "serviceLabel",
+  "status",
+  "customerName",
+  "phone",
+  "email",
+  "userId",
+  "termDays",
+  "basePrice",
+  "discountAmount",
+  "totalPrice",
+  "currency",
+  "promotionId",
+  "promotionTitle",
+  "discountType",
+  "discountValue",
+  "desktopImageUrl",
+  "mobileImageUrl",
+  "targetUrl",
+  "receiptId",
+  "claim",
+  "paymentMethod",
+  "createdAt",
+  "updatedAt",
+  "paidAt",
+  "startsAt",
+  "endsAt",
+  "bannerId",
+  "adminNote",
+  "rejectReason",
+  "pausedAt",
+  "pausedBy",
+  "disabledAt",
+  "disabledBy",
+  "statusLabel",
+  "paymentState",
+  "paymentLabel",
+  "termLabel",
+  "basePriceLabel",
+  "discountLabel",
+  "totalPriceLabel",
+  "hasDiscount",
+  "daysLeft",
+  "createdAtLabel",
+  "paidAtLabel",
+  "startsAtLabel",
+  "endsAtLabel",
+  "hasReceipt",
+  "receiptFileName",
+  "receiptMimeType",
+  "receiptUploadedAt",
+  "receiptUploadedAtLabel",
+  "hasDesktopImage",
+  "hasMobileImage"
+ ]
+}
+
+### live banner before payment
+ {
+ "now": "2026-11-29T02:35:58.332Z",
+ "timezone": "Europe/Kyiv",
+ "sizes": {
+  "desktop": {
+   "width": 1200,
+   "height": 200
+  },
+  "mobile": {
+   "width": 600,
+   "height": 300
+  }
+ },
+ "banner": null
+}
+
+### confirm payment
+ {
+ "status": 200
+}
+
+### live banner after payment
+ {
+ "now": "2026-11-29T02:35:58.466Z",
+ "timezone": "Europe/Kyiv",
+ "sizes": {
+  "desktop": {
+   "width": 1200,
+   "height": 200
+  },
+  "mobile": {
+   "width": 600,
+   "height": 300
+  }
+ },
+ "banner": {
+  "id": "52fad029-c74b-4fbd-af51-641587c616db",
+  "name": "Тов-баннер · Тест Аудит",
+  "imageDesktopUrl": "/uploads/1794154690737-e4860fd7.jpg",
+  "imageMobileUrl": "/uploads/1794154707986-abc.jpg",
+  "linkUrl": "https://example.com",
+  "external": true,
+  "endsAt": "2026-12-02T02:35:58.364Z"
+ }
+}
+
+### stats all
+ {
+ "orders": 6,
+ "paidOrders": 4,
+ "pendingOrders": 0,
+ "cancelledOrders": 0,
+ "packagePlacements": 2,
+ "revenue": 617,
+ "revenueLabel": "617 ₴",
+ "baseRevenue": 697,
+ "discountTotal": 80,
+ "discountTotalLabel": "80 ₴",
+ "discountOffered": 80,
+ "discountOfferedLabel": "80 ₴",
+ "promoUsageCount": 1,
+ "activePlacements": 1,
+ "scheduledPlacements": 0,
+ "pausedPlacements": 0,
+ "finishedPlacements": 5
+}
+
+### stats per service
+ [
+ {
+  "revenue": 149,
+  "paid": 1,
+  "active": 0,
+  "discount": 0
+ },
+ {
+  "revenue": 99,
+  "paid": 1,
+  "active": 0,
+  "discount": 0
+ },
+ {
+  "revenue": 0,
+  "paid": 0,
+  "active": 0,
+  "discount": 0
+ },
+ {
+  "revenue": 49,
+  "paid": 1,
+  "active": 0,
+  "discount": 0
+ },
+ {
+  "revenue": 0,
+  "paid": 0,
+  "active": 0,
+  "discount": 0
+ },
+ {
+  "revenue": 320,
+  "paid": 1,
+  "active": 1,
+  "discount": 80
+ }
+]
+
+### my ads (guest)
+ 401
+
+### live banner after expiry
+ {
+ "now": "2026-11-29T02:35:58.749Z",
+ "timezone": "Europe/Kyiv",
+ "sizes": {
+  "desktop": {
+   "width": 1200,
+   "height": 200
+  },
+  "mobile": {
+   "width": 600,
+   "height": 300
+  }
+ },
+ "banner": null
+}
+
+### order status after sweep
+ [
+ {
+  "n": "TBN-100001",
+  "p": "expired"
+ }
+]
+
+### offer after promo ended
+ [
+ {
+  "d": 1,
+  "final": 150,
+  "badge": ""
+ },
+ {
+  "d": 2,
+  "final": 280,
+  "badge": ""
+ },
+ {
+  "d": 3,
+  "final": 400,
+  "badge": ""
+ },
+ {
+  "d": 4,
+  "final": 520,
+  "badge": ""
+ },
+ {
+  "d": 5,
+  "final": 640,
+  "badge": ""
+ },
+ {
+  "d": 15,
+  "final": 1700,
+  "badge": ""
+ },
+ {
+  "d": 30,
+  "final": 3200,
+  "badge": ""
+ }
+]
+
+### telegram outbox rows
+ 0
+
+### adminNotifications rows
+ 12
+
+restored db.json, identical: true

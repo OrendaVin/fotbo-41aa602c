@@ -1,0 +1,254 @@
+{
+  "results": [
+    {
+      "name": "first scan only sets the watermark",
+      "ok": true,
+      "detail": "startedAt=2026-11-30T06:38:32.861Z"
+    },
+    {
+      "name": "seed history is not announced",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "a paid VIP becomes exactly one notification",
+      "ok": true,
+      "detail": "{\"recorded\":1,\"queued\":1,\"duplicates\":0}"
+    },
+    {
+      "name": "the VIP message reaches Telegram",
+      "ok": true,
+      "detail": "sent=1"
+    },
+    {
+      "name": "the VIP message carries the order number",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the VIP message names the buyer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the VIP message names the listing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the VIP message carries the listing id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the VIP message carries the paid amount",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the VIP message carries the discount and the base price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the VIP message carries the term",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the VIP message carries the operation moment",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the VIP message uses its own emoji",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "a second scan announces nothing",
+      "ok": true,
+      "detail": "{\"recorded\":0,\"duplicates\":1}"
+    },
+    {
+      "name": "no second message is sent for the same order",
+      "ok": true,
+      "detail": "sent=0"
+    },
+    {
+      "name": "the journal holds one row for the VIP",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "an unpaid TOP order is not announced",
+      "ok": true,
+      "detail": "{\"recorded\":0,\"duplicates\":1}"
+    },
+    {
+      "name": "a confirmed ТОП is announced once",
+      "ok": true,
+      "detail": "{\"recorded\":1}"
+    },
+    {
+      "name": "the ТОП message carries the term",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "a bump is announced as a listing boost",
+      "ok": true,
+      "detail": "{\"recorded\":1}"
+    },
+    {
+      "name": "the bump message carries the price and the listing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the banner order is confirmed and activated",
+      "ok": "2026-11-30T06:38:33.235Z",
+      "detail": "paidAt=2026-11-30T06:38:33.235Z"
+    },
+    {
+      "name": "the confirmation writes a banner_purchase notice instantly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the banner message reaches Telegram",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "it names the advertiser and his contacts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "it marks a guest order as such",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "it carries the campaign and the place",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "it carries the term, the amount and the link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the scan does not repeat the banner message",
+      "ok": true,
+      "detail": "{\"recorded\":0,\"duplicates\":4}"
+    },
+    {
+      "name": "a switched-off event type is recorded as muted and not sent",
+      "ok": true,
+      "detail": "status=muted"
+    },
+    {
+      "name": "the instant banner message and the scan share one dedupe key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the service → event table covers the five announced services",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "«виділення» stays silent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "an unreviewed transfer stays silent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "a slot included in a package stays silent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "a site banner is announced with its campaign and place",
+      "ok": true,
+      "detail": "{\"recorded\":1}"
+    },
+    {
+      "name": "an unreachable Telegram keeps the message in the queue",
+      "ok": true,
+      "detail": "status=retry, error=Bad Gateway"
+    },
+    {
+      "name": "the failure is written to the error log",
+      "ok": true,
+      "detail": "1 row(s)"
+    },
+    {
+      "name": "a recovered Telegram delivers the kept message once",
+      "ok": true,
+      "detail": "+1 message(s)"
+    },
+    {
+      "name": "and never twice",
+      "ok": true,
+      "detail": "total=6"
+    }
+  ],
+  "received": [
+    {
+      "method": "sendMessage",
+      "payload": {
+        "chat_id": "424242",
+        "text": "👑 Куплено VIP-розміщення\n\nЗамовлення: №VIP-STVIP1\nКористувач: Артем (@verhoglyaq)\nОголошення: Amazon paleta 1\nID оголошення: 23233931-cb9d-4db3-a2e7-e836a763cb69\nСума оплати: 149 ₴\nЗнижка: −30 ₴ (базова ціна 179 ₴)\nСтрок розміщення VIP: 7 днів — до 07.12.2026, 08:38\nДата й час операції: 30.11.2026, 08:38",
+        "disable_web_page_preview": true
+      }
+    },
+    {
+      "method": "sendMessage",
+      "payload": {
+        "chat_id": "424242",
+        "text": "🚀 Куплено ТОП-розміщення\n\nЗамовлення: №TOP-900001\nКористувач: Артем (@verhoglyaq)\nОголошення: Amazon paleta 1\nID оголошення: 23233931-cb9d-4db3-a2e7-e836a763cb69\nСума оплати: 79 ₴\nСтрок просування ТОП: 7 днів — до 07.12.2026, 08:38\nДата й час операції: 30.11.2026, 08:38",
+        "disable_web_page_preview": true
+      }
+    },
+    {
+      "method": "sendMessage",
+      "payload": {
+        "chat_id": "424242",
+        "text": "🔼 Оголошення піднято в ТОП\n\nЗамовлення: №BMP-TBUMP1\nКористувач: Артем (@verhoglyaq)\nОголошення: Amazon paleta 1\nID оголошення: 23233931-cb9d-4db3-a2e7-e836a763cb69\nСума оплати: 49 ₴\nСтрок підняття: 3 дні — до 03.12.2026, 08:38\nДата й час операції: 30.11.2026, 08:38",
+        "disable_web_page_preview": true
+      }
+    },
+    {
+      "method": "sendMessage",
+      "payload": {
+        "chat_id": "424242",
+        "text": "🖼️ Куплено рекламний банер\n\nЗамовлення: №PB-100001\nРекламодавець: Олена Коваль\nКонтакти: +380 (50) 111-22-33 · olena@example.com\nАкаунт: гість сайту, без акаунта\nРекламна кампанія: Тов-баннер №PB-100001\nМісце розміщення: Тов-баннер — Верхня смуга головної сторінки\nСтрок розміщення: 7 днів — до 07.12.2026, 08:38\nСума оплати: 400 ₴\nЗнижка: −100 ₴ (базова ціна 500 ₴)\nПерехід: https://market.com.ua/catalog\nДата й час операції: 30.11.2026, 08:38",
+        "disable_web_page_preview": true
+      }
+    },
+    {
+      "method": "sendMessage",
+      "payload": {
+        "chat_id": "424242",
+        "text": "🖼️ Куплено рекламний банер\n\nЗамовлення: №BNR-900002\nРекламодавець: Артем (@verhoglyaq)\nАкаунт: зареєстрований користувач (@verhoglyaq)\nРекламна кампанія: Літня акція на електроніку\nМісце розміщення: Банери на сайті — Платні смуги на сторінках сайту\nСтрок розміщення: 7 днів\nСума оплати: 900 ₴\nПерехід: https://market.com.ua/catalog/electronics\nДата й час операції: 30.11.2026, 08:38",
+        "disable_web_page_preview": true
+      }
+    },
+    {
+      "method": "sendMessage",
+      "payload": {
+        "chat_id": "424242",
+        "text": "👑 Куплено VIP-розміщення\n\nЗамовлення: №VIP-FFLINE\nКористувач: Артем (@verhoglyaq)\nОголошення: Amazon paleta 1\nID оголошення: 23233931-cb9d-4db3-a2e7-e836a763cb69\nСума оплати: 79 ₴\nСтрок розміщення VIP: 3 дні — до 03.12.2026, 08:38\nДата й час операції: 30.11.2026, 08:38",
+        "disable_web_page_preview": true
+      }
+    }
+  ]
+}

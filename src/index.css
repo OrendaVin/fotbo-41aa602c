@@ -1,0 +1,1430 @@
+@import "tailwindcss" source(none);
+
+/* Tailwind scans ONLY the app source. Without this it walks the whole project
+   root, including db.json, admin.config.json, server.js and the 70 MB of
+   uploaded photos in public/uploads — none of which contain a single class
+   name. Restricting the scan keeps the build fast and its memory footprint
+   small (the build container is capped at 512 MB). */
+@source "./";
+@source "../index.html";
+
+/* Design tokens — Market: obsidian · antique gold · warm white.
+   The identity of the marketplace, stated once. Dark bars (header, footer,
+   hero stage) frame a warm paper page, gold appears only where it must lead
+   the eye (a section label, a price, the active item, the one primary action),
+   and every block is fenced by a hairline instead of by empty space. Every
+   --color-* and --font-* auto-generates Tailwind utilities (bg-primary,
+   text-gold, font-display, etc.) — a component never writes a hex value. */
+@theme {
+  /* ── The dark bars ──────────────────────────────────────────────────────
+     Obsidian is the shell (header, footer, first screen); graphite is a
+     RAISED dark surface inside it (the search field, a panel on the hero).
+     Two tones, never more, so dark areas stay calm. */
+  --color-dark: #0B0C0E;
+  --color-graphite: #16181C;
+
+  /* ── The brand ──────────────────────────────────────────────────────────
+     Bronze is the ACTION colour (white text on it: 5.0:1) and the colour of
+     small caps labels on paper (4.8:1). Antique gold is the accent: a gold
+     FILL always carries obsidian ink (7.6:1); gold TEXT and gold hairlines
+     live on the dark bars only (8.3:1) — on paper gold would read at 2.4:1.
+     Champagne is gold under light: hover, glow, the second line of the
+     headline. */
+  --color-primary: #8A6A24;
+  --color-gold: #C9A227;
+  --color-champagne: #E7CE8F;
+
+  /* ── The paper ──────────────────────────────────────────────────────────
+     Warm white, not white: a card (`surface`) sits ON the page rather than
+     blending into it. Ink is obsidian — the same family as the bars. */
+  --color-bg: #FAF8F3;
+  --color-surface: #FFFFFF;
+  --color-text: #12141A;
+  --color-text-muted: #666C77;
+  /* Pewter is the muted voice of the DARK surfaces: 5.4:1 on graphite. */
+  --color-pewter: #9096A0;
+  /* Parchment — the PRIMARY ink of a dark ledger, one shade warmer than pure
+     white. The owner's advertising panel is read for minutes at a time and a
+     pure #FFFFFF on coal glares; #EDE7DA is 13.4:1 on `dark`, so the tables
+     stay legible while the surface keeps the warm, papery feel of the shop.
+     Used ONLY on `dark` / `graphite` — on the light page it has no contrast. */
+  --color-parchment: #EDE7DA;
+
+  /* ── Supporting tones ───────────────────────────────────────────────────
+     Slate graphite for informational chips (a request status, a job type) —
+     the old steel blue is gone, so the palette stays black · gold · white.
+     Copper marks badges. */
+  --color-secondary: #39404B;
+  --color-accent: #8A5A2B;
+
+  /* Purchase accent — ONE deep green, used exclusively on buy actions
+     ("Купить" / "В кошик") and in-stock marks, so a purchase reads as a
+     different kind of action from the brass brand colour. */
+  --color-buy: #1B6B4A;
+  --color-buy-dark: #14523A;
+
+  /* Price ink — BRASS ink, not navy: the amount and the ₴ sign belong to the
+     same family as the brand, so a price is never a third colour on the page
+     (7.4:1 on white). Used in cards, on the product page, in the cart, in the
+     checkout and in the invoice. */
+  --color-price: #6B5217;
+
+  /* Sold-out accent — the red of the «Продано» mark. Used only for that
+     label, so red never competes with the green buy actions. */
+  --color-sold: #C62828;
+
+  /* Hairline rule — the warm separator of every ledger row and bar. One
+     pixel: on paper it is warm beige, on the dark bars it is cool graphite.
+     Density is carried by these lines instead of by empty space. */
+  --color-line: #E6E1D6;
+  --color-line-dark: #26292E;
+
+  /* ── The two signal tones ────────────────────────────────────────────────
+     A serious interface still has to say «це не вдалося» and «на це зверніть
+     увагу». Both are ONE hue each, named once, so no screen reaches for a
+     Tailwind ramp and puts a foreign red or amber next to the brass:
+
+       danger — a destructive action, a rejected payment, a failed request.
+                The same hue as `sold`, because «Продано» is exactly the same
+                kind of message; 5.4:1 on white, 4.6:1 on the paper.
+       warn   — something waits for the owner's attention but is not wrong: a
+                half-filled tariff, a campaign that ends soon, a switch left
+                off. Burnt amber, sitting between gold and copper so it stays
+                inside the palette (4.7:1 on white) instead of introducing a
+                third colour. */
+  --color-danger: #C62828;
+  --color-warn: #A8620E;
+
+  /* Brass ramp — used by the wordmark gradient (light + dark surfaces) and by
+     the admin spotlight. `brass-light` is the same muted gold as `gold` above,
+     kept under its old name so existing marks keep their gradient. */
+  --color-brass-light: #C9A227;
+  --color-brass-deep: #6E5222;
+
+  /* ── The layout contract: three columns, nothing wider ───────────────────
+     ONE width per kind of screen. The site is never drawn edge to edge, so a
+     tariff card, an invoice row or a form can never stretch across a monitor.
+     Each token generates a `max-w-*` utility AND is read by `.page-col`
+     below, so the header, the footer, the advertising strip, the price list,
+     the invoice and the cabinet all sit on exactly the same two edges. */
+
+  /* The document column — 1240px. Every public page of the marketplace:
+     the home page, the catalog, the price list, the cabinet. On a 1920px
+     monitor it still leaves ~340px of air on either side — the page is a
+     document, never a banner stretched edge to edge. */
+  --container-page: 77.5rem;
+
+  /* The narrow column — 720px. The invoice/check-out sheet and the sign-in
+     forms: one comfortable reading line, with the amount, the payment purpose
+     and the bank details close enough to be read in one glance. */
+  --container-narrow: 45rem;
+
+  /* The wide column — 1400px. RESERVED for the owner's panel, whose tables
+     carry eight columns and genuinely need the width. A public page never
+     uses it: a visitor reads a document, not a spreadsheet. */
+  --container-wide: 87.5rem;
+
+  /* ── The one floating shadow ────────────────────────────────────────────
+     In this system a panel is separated from the page by a 1px hairline, not
+     by a shadow (see `.ledger-panel`). A shadow is reserved for what actually
+     floats ABOVE the page — a dialog, a receipt sheet, an open menu — and it
+     is this one: warm-black, wide, soft, barely visible at the edges. Screens
+     must not invent `shadow-2xl` or a coloured glow per component. */
+  --shadow-lift: 0 24px 60px -22px rgba(11, 12, 14, 0.45), 0 2px 8px rgba(11, 12, 14, 0.08);
+
+  /* ── Type: two families, two jobs ───────────────────────────────────────
+     Onest carries everything a visitor reads and every figure they compare —
+     a neutral commercial grotesque with native Cyrillic and clean tabular
+     numerals. Unbounded speaks only as the BRAND: the MARKET wordmark and the
+     display headings of the public front door. It is a wide geometric face,
+     so setting body copy or money in it would blow up the dense screens the
+     marketplace is built from. */
+  --font-sans: Onest, Manrope, system-ui, sans-serif;
+  --font-serif: Onest, Manrope, system-ui, sans-serif;
+  --font-display: Unbounded, Onest, system-ui, sans-serif;
+
+  /* Ledger figures — IBM Plex Mono. A column of money, pixel sizes, order
+     numbers or dates only lines up if the digits are monospaced, so the one
+     dense place that compares numbers (the owner's advertising ledger) sets
+     them in this family. It has a full Cyrillic set, and an unambiguous
+     0/O and 1/l. Body copy, headings and buttons never use it. */
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Jumps inside a page — «Обрати пакет» на сторінці тарифів веде до драбини
+   (#plans), «Як це працює» на головній — до #how. Зупиняємось трохи вище цілі,
+   щоб заголовок не ховався під плаваючою пігулкою з логотипом. */
+html {
+  scroll-padding-top: 5rem;
+}
+
+/* A phone must never be able to drag the page sideways: one element wider than
+   the screen (a long word, a wide row) would otherwise shift the whole layout
+   left and leave an empty strip on the right. `clip` is used instead of
+   `hidden` so the sticky/fixed header keeps working. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Page background — warm white paper lit from above by one brass source and one
+   white pool. Deliberately quiet: the obsidian bars, the hairline fences and
+   the gold rules carry the design, so the page itself only has to stay bright
+   and warm behind them. */
+body {
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(900px 520px at 10% -8%, rgba(201, 162, 39, 0.08), transparent 66%),
+    radial-gradient(1000px 620px at 50% 108%, rgba(255, 255, 255, 0.9), transparent 72%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  /* One family for the whole document (see --font-sans): the marketplace is
+     read, not presented, so no page may fall back to a system font. */
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--color-text);
+}
+
+/* Selecting text leaves a gold mark, not a blue one — the browser default is
+   the last blue in the palette. */
+::selection {
+  background-color: rgba(201, 162, 39, 0.28);
+  color: var(--color-dark);
+}
+
+/* Keyboard focus is gold and always visible: 2px ring, offset so it never
+   disappears into a border. Pointer users never see it. */
+:where(a, button, [role='button'], summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* Headings are set tight and balanced — the marketplace is read in blocks, so a
+   headline that leaves a lonely last word wastes a whole line. */
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+/* ── Compact layout primitives ─────────────────────────────────────────────
+   Small helpers shared by every dense screen (price list, invoice, cabinet,
+   admin). They exist so a page cannot accidentally be drawn edge to edge:
+   `.page-col` is always the 1120px ledger column, `.ledger-panel` is the
+   bordered white sheet a section sits on, `.rule-gold` is the 3px gold rule
+   that marks the head of such a sheet. Prefer the React wrappers in
+   `src/components/layout/PageShell.jsx` (`<PageColumn>`, `<PageHead>`) over
+   writing these class names by hand — one place to change, one result. */
+
+/* The one column of the whole shell: header, footer, ad strip, page sections.
+   Using it everywhere is what makes the logo above a page line up with the
+   first card of that page — a page that pads itself with its own numbers drifts
+   by a few pixels at every width. `min-width: 0` lets the column shrink inside
+   a flex parent instead of pushing it wider than the screen. Width comes from
+   `--container-page` (1240px); pages use `Container` from
+   `src/components/ui/Container.jsx` rather than this class directly. */
+.page-col {
+  width: 100%;
+  max-width: var(--container-page);
+  min-width: 0;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+/* The narrow document column — the invoice sheet, the check-out and the
+   sign-in forms. Same padding and centring, 720px wide: money blocks stay
+   together instead of drifting to opposite corners of a desk screen. */
+.page-col--narrow {
+  max-width: var(--container-narrow);
+}
+
+/* The wide column — the owner's panel only, for its eight-column tables. */
+.page-col--wide {
+  max-width: var(--container-wide);
+}
+
+@media (min-width: 640px) {
+  .page-col {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-col {
+    padding-inline: 2rem;
+  }
+}
+
+.ledger-panel {
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background-color: var(--color-surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(23, 24, 29, 0.04);
+}
+
+.rule-gold {
+  border-left: 3px solid var(--color-gold);
+  padding-left: 0.75rem;
+}
+
+/* ── Light layer ────────────────────────────────────────────────────────────
+   Soft pools of light placed behind sections. They are decorative only
+   (pointer-events: none, aria-hidden in the markup) and never carry content. */
+.light-bloom {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(70px);
+  /* The pools are deliberately wider than the screen (w-[30rem] on a 360px
+     phone). Without this they push the document wider than the viewport and a
+     phone can drag the whole page sideways, leaving an empty strip on the
+     right. `contain: paint` clips each pool to its own box, so the glow still
+     shows but can never extend the page. */
+  contain: paint;
+}
+
+.light-bloom--warm {
+  background: radial-gradient(circle, rgba(201, 164, 92, 0.5) 0%, rgba(201, 164, 92, 0) 70%);
+}
+
+.light-bloom--cool {
+  /* The second pool is graphite haze, not a coloured light: two warm glows
+     would read as a gradient, and blue would put a third colour on the page. */
+  background: radial-gradient(circle, rgba(90, 96, 106, 0.16) 0%, rgba(90, 96, 106, 0) 70%);
+}
+
+.light-bloom--white {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+/* The pools breathe very slowly, so the page feels lit by a living source
+   rather than a printed gradient. */
+@keyframes light-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate3d(2.5%, -3%, 0) scale(1.12);
+    opacity: 1;
+  }
+}
+
+.animate-light-drift {
+  animation: light-drift 16s ease-in-out infinite;
+}
+
+/* First-screen light: a bright wash from the top edge plus a warm source, so
+   the hero reads as a lit stage instead of a flat panel. */
+.hero-light {
+  background-image:
+    radial-gradient(58% 72% at 50% -18%, rgba(255, 255, 255, 0.95), transparent 70%),
+    radial-gradient(42% 52% at 12% 0%, rgba(201, 164, 92, 0.3), transparent 72%),
+    radial-gradient(46% 56% at 90% 2%, rgba(231, 206, 143, 0.22), transparent 74%);
+}
+
+/* A slow band of light that crosses the first screen every few seconds. */
+@keyframes light-sweep {
+  0% {
+    transform: translateX(-60%) rotate(8deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.75;
+  }
+  70% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateX(160%) rotate(8deg);
+    opacity: 0;
+  }
+}
+
+.light-sweep {
+  position: absolute;
+  top: -30%;
+  left: 0;
+  width: 34%;
+  height: 170%;
+  pointer-events: none;
+  /* The band travels to translateX(160%) — far outside its section. Clipping it
+     to its own box keeps that motion from widening the page on a phone. */
+  contain: paint;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: light-sweep 13s ease-in-out infinite;
+}
+
+/* Cards catch the light: a bright top edge and a warm shadow underneath, so a
+   white tile sits on the page instead of blending into it. */
+.card-lit {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(20, 24, 29, 0.04),
+    0 14px 30px -20px rgba(20, 24, 29, 0.4);
+}
+
+.card-lit:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 2px 6px rgba(20, 24, 29, 0.06),
+    0 24px 46px -22px rgba(138, 106, 47, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-light-drift,
+  .light-sweep {
+    animation: none;
+  }
+  .light-sweep {
+    opacity: 0;
+  }
+}
+
+/* Fine engineering grid — used behind the first screen. */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(20, 24, 29, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 24, 29, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 35%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 35%, transparent 85%);
+}
+
+/* Custom scrollbar — light theme, in the palette of the paper. */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F1EEE5;
+}
+::-webkit-scrollbar-thumb {
+  background: #C9C2B2;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B2AA96;
+}
+
+/* Banner rails — several banners can stack in a gutter; the scrollbar would
+   break the quiet editorial look, so it is hidden while scrolling stays. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Hanging advertising rails ────────────────────────────────────────────
+   The two narrow adverts in the page gutters hang on a hairline cord and
+   sway, very gently, as if a window were open behind them. The one trick:
+   each card rotates around a point 14px ABOVE its top edge — the spot where
+   the cord is tied — so the bottom drifts a little further than the top and
+   the movement reads as a real pendulum instead of a wobble in place.
+
+   The cord is drawn as the wrapper's `::before` and its top end sits exactly
+   on that pivot, so the string stays put while the banner turns under it.
+
+   Every rail and every extra banner gets its own duration and a negative
+   delay, so the two sides never move in step and no two adverts ever line up.
+   Nothing else about the cards changes: same 120px width, same place in the
+   gutter, same image, same link. */
+.rail-hang {
+  position: relative;
+  transform-origin: 50% -22px;
+  animation: rail-sway 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* The cord: a 2px brass thread, a little longer than before, that fades into
+   the dark as it goes up. It still pivots at its own top end, so a longer cord
+   keeps the swing calm instead of making the banner travel further. */
+.rail-hang::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 2px;
+  height: 22px;
+  margin-left: -1px;
+  border-radius: 2px 2px 0 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(201, 162, 39, 0) 0%,
+    rgba(201, 162, 39, 0.5) 50%,
+    rgba(201, 162, 39, 0.8) 100%
+  );
+}
+
+/* An unhurried swing: one way, a pause at the far point, back again. */
+@keyframes rail-sway {
+  0% {
+    transform: rotate(-1.5deg);
+  }
+  26% {
+    transform: rotate(0.4deg);
+  }
+  52% {
+    transform: rotate(1.5deg);
+  }
+  76% {
+    transform: rotate(-0.5deg);
+  }
+  100% {
+    transform: rotate(-1.5deg);
+  }
+}
+
+/* A second and a third banner in the same rail swing at their own pace. */
+.rail-hang:nth-child(2) {
+  animation-duration: 10.4s;
+  animation-delay: -2.6s;
+}
+.rail-hang:nth-child(3) {
+  animation-duration: 7.4s;
+  animation-delay: -5.1s;
+}
+
+/* The right rail is a different weight of air, never a mirror of the left. */
+.rail-hang--right:nth-child(1) {
+  animation-duration: 9.4s;
+  animation-delay: -1.7s;
+}
+.rail-hang--right:nth-child(2) {
+  animation-duration: 7.8s;
+  animation-delay: -6.2s;
+}
+.rail-hang--right:nth-child(3) {
+  animation-duration: 11.2s;
+  animation-delay: -3.4s;
+}
+
+/* Visitors who ask their system to reduce motion get the banners still. */
+@media (prefers-reduced-motion: reduce) {
+  .rail-hang {
+    animation: none;
+  }
+}
+
+/* Monogram tile — a slow, continuous colour drift across the brass/steel ramp.
+   The gradient is 3× wider than the tile and slides sideways, so the "BA" mark
+   gently shifts from brass to steel and back instead of flashing. */
+@keyframes monogram-drift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-monogram {
+  background-image: linear-gradient(
+    115deg,
+    #8A6A2F 0%,
+    #C9A45C 18%,
+    #E7CE8F 38%,
+    #6E5222 56%,
+    #C9A45C 74%,
+    #8A5A2B 88%,
+    #8A6A2F 100%
+  );
+  background-size: 320% 320%;
+  animation: monogram-drift 9s ease-in-out infinite;
+}
+
+/* Visitors who ask their system to reduce motion get the static brass tile. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-monogram {
+    animation: none;
+    background-image: linear-gradient(135deg, #8A6A2F 0%, #C9A45C 50%, #6E5222 100%);
+    background-size: 100% 100%;
+  }
+}
+
+/* Wordmark tail — the same slow drift, applied to the "Amazon" half of the
+   name so the logo reads as one moving piece rather than a static label. */
+.animate-wordmark {
+  background-image: linear-gradient(
+    100deg,
+    #8A6A2F 0%,
+    #C9A45C 22%,
+    #E7CE8F 45%,
+    #8A5A2B 68%,
+    #C9A45C 85%,
+    #8A6A2F 100%
+  );
+  background-size: 280% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: monogram-drift 11s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wordmark {
+    animation: none;
+    background-image: linear-gradient(135deg, #8A6A2F 0%, #C9A45C 55%, #6E5222 100%);
+    background-size: 100% 100%;
+  }
+}
+
+/* In-stock mark — a small green dot that pulses, replacing the text label.
+   Two variants: a compact dot for the card meta line, and a larger badge dot
+   for the product page. Both stop for visitors who ask for reduced motion. */
+.stock-dot {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  background-color: var(--color-buy);
+  box-shadow:
+    0 0 0 0 rgba(27, 107, 74, 0.7),
+    0 0 6px 1px rgba(27, 107, 74, 0.5);
+  animation: stock-dot-pulse 1.6s ease-in-out infinite;
+  vertical-align: middle;
+}
+
+.stock-dot-badge {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 9999px;
+  background-color: var(--color-buy);
+  box-shadow:
+    0 0 0 0 rgba(27, 107, 74, 0.7),
+    0 0 8px 2px rgba(27, 107, 74, 0.55),
+    0 0 20px 4px rgba(27, 107, 74, 0.25);
+  animation: stock-dot-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes stock-dot-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(27, 107, 74, 0.7),
+      0 0 6px 1px rgba(27, 107, 74, 0.5);
+    opacity: 1;
+  }
+  50% {
+    box-shadow:
+      0 0 0 5px rgba(27, 107, 74, 0.15),
+      0 0 14px 4px rgba(27, 107, 74, 0.8),
+      0 0 28px 8px rgba(27, 107, 74, 0.35);
+    opacity: 1;
+  }
+}
+
+/* Old in-stock text glow — kept for reference but no longer used. */
+@keyframes stock-text-glow {
+  0%,
+  100% {
+    text-shadow:
+      0 0 6px rgba(27, 107, 74, 0.45),
+      0 0 12px rgba(27, 107, 74, 0.2);
+    opacity: 0.95;
+  }
+  50% {
+    text-shadow:
+      0 0 4px rgba(27, 107, 74, 0.95),
+      0 0 12px rgba(27, 107, 74, 0.75),
+      0 0 22px rgba(27, 107, 74, 0.45),
+      0 0 34px rgba(27, 107, 74, 0.25);
+    opacity: 1;
+  }
+}
+
+.stock-glow {
+  animation: stock-text-glow 2.2s ease-in-out infinite;
+}
+
+/* The same mark as a soft green pill, so «В наявності» reads as a lit label
+   rather than plain text on a dense grid. */
+.stock-pill {
+  border-radius: 9999px;
+  background-color: rgba(27, 107, 74, 0.1);
+  box-shadow: 0 0 0 1px rgba(27, 107, 74, 0.18) inset;
+  padding: 0.1rem 0.4rem;
+}
+
+@keyframes stock-badge-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(27, 107, 74, 0.5),
+      0 0 10px 1px rgba(27, 107, 74, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 0 5px rgba(27, 107, 74, 0.18),
+      0 0 22px 4px rgba(27, 107, 74, 0.75),
+      0 0 40px 8px rgba(27, 107, 74, 0.35);
+  }
+}
+
+.stock-badge-glow {
+  animation: stock-badge-glow 2.2s ease-in-out infinite;
+}
+
+/* Sold-out mark — «Продано» is the opposite signal to «В наявності»: a red
+   label that blinks, so nobody mistakes a sold position for one they can buy.
+   Two variants: a small pill in the card meta line, and a badge halo on the
+   product page. Both go static for visitors who ask for reduced motion. */
+@keyframes sold-blink {
+  0%,
+  100% {
+    opacity: 1;
+    text-shadow:
+      0 0 6px rgba(198, 40, 40, 0.6),
+      0 0 14px rgba(198, 40, 40, 0.35);
+  }
+  50% {
+    opacity: 0.3;
+    text-shadow: 0 0 2px rgba(198, 40, 40, 0.15);
+  }
+}
+
+.sold-blink {
+  animation: sold-blink 1.15s ease-in-out infinite;
+}
+
+/* Red pill behind the word, so the label stays readable while it blinks. */
+.sold-pill {
+  border-radius: 9999px;
+  background-color: rgba(198, 40, 40, 0.12);
+  box-shadow: 0 0 0 1px rgba(198, 40, 40, 0.28) inset;
+  padding: 0.1rem 0.4rem;
+}
+
+@keyframes sold-badge-blink {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow:
+      0 0 0 0 rgba(198, 40, 40, 0.55),
+      0 0 12px 2px rgba(198, 40, 40, 0.45);
+  }
+  50% {
+    opacity: 0.45;
+    box-shadow:
+      0 0 0 4px rgba(198, 40, 40, 0.12),
+      0 0 20px 4px rgba(198, 40, 40, 0.25);
+  }
+}
+
+.sold-badge-blink {
+  animation: sold-badge-blink 1.15s ease-in-out infinite;
+}
+
+/* Price mark — the currency sign that sits next to every price. A green ₴
+   that rotates in place — no tile, no background, just the symbol turning
+   steadily so it catches the eye without competing with the amount. The sign
+   is a touch larger than the surrounding text and carries a soft green glow,
+   so the rotation is clearly visible even on a small card. */
+.price-mark {
+  display: inline-block;
+  color: var(--color-price);
+  font-size: 1em;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.price-mark::after {
+  display: none;
+}
+
+.price-mark > span {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stock-dot,
+  .stock-dot-badge,
+  .sold-blink,
+  .sold-badge-blink {
+    animation: none;
+  }
+}
+
+/* Benefits strip — «Чому купувати в нас».
+   Each card rises and fades in once, staggered by 90 ms, when the strip first
+   scrolls into view. The reveal uses the independent `translate` property (not
+   `transform`), so the Tailwind hover lift on the same card keeps working.
+   The delay is applied only to the reveal properties, never to hover. */
+.benefit-card {
+  opacity: 0;
+  translate: 0 18px;
+  transition:
+    opacity 0.55s ease,
+    translate 0.55s ease,
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.benefit-card.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.benefit-card:nth-child(2) {
+  transition-delay: 0.09s, 0.09s, 0s, 0s, 0s;
+}
+.benefit-card:nth-child(3) {
+  transition-delay: 0.18s, 0.18s, 0s, 0s, 0s;
+}
+.benefit-card:nth-child(4) {
+  transition-delay: 0.27s, 0.27s, 0s, 0s, 0s;
+}
+.benefit-card:nth-child(5) {
+  transition-delay: 0.36s, 0.36s, 0s, 0s, 0s;
+}
+.benefit-card:nth-child(6) {
+  transition-delay: 0.45s, 0.45s, 0s, 0s, 0s;
+}
+
+/* The glossy sweep across an icon tile: a soft wedge of light that crosses the
+   tile every few seconds, like light on polished enamel. */
+.benefit-tile-sheen {
+  position: absolute;
+  top: -60%;
+  left: 0;
+  width: 55%;
+  height: 220%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-160%) rotate(14deg);
+  pointer-events: none;
+  animation: benefit-sheen 4.6s ease-in-out infinite;
+}
+
+@keyframes benefit-sheen {
+  0% {
+    transform: translateX(-160%) rotate(14deg);
+  }
+  55%,
+  100% {
+    transform: translateX(320%) rotate(14deg);
+  }
+}
+
+/* Visitors who ask for reduced motion get the cards in place, no sweep. */
+@media (prefers-reduced-motion: reduce) {
+  .benefit-card {
+    opacity: 1;
+    translate: 0 0;
+    transition: none;
+  }
+  .benefit-tile-sheen {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* ── Robot greeter ────────────────────────────────────────────────────────
+   A small friendly robot fixed at the bottom-right corner. The right arm
+   (holding the Ukrainian flag) gently waves back and forth. The animation
+   stops for visitors who ask for reduced motion. */
+@keyframes robot-wave-arm {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+    transform-origin: 75px 58px;
+  }
+  50% {
+    transform: rotate(12deg);
+    transform-origin: 75px 58px;
+  }
+}
+
+.robot-wave {
+  animation: robot-wave-arm 1.6s ease-in-out infinite;
+  transform-origin: 75px 58px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot-wave {
+    animation: none;
+  }
+}
+
+/* ── Admin dark theme ─────────────────────────────────────────────────────
+   The panel is a dark shell with white cards. Two layers of tokens:
+
+   · the SHELL — near-black charcoal, light ink;
+   · a CARD    — white surface, dark ink, and a LIGHT inset (`--color-bg`),
+                 so `bg-bg` inside a card reads as a soft grey panel instead
+                 of a black hole with dark text on it.
+
+   The `data-admin-theme="dark"` attribute sits on the panel root in
+   AdminApp.jsx / AdminLogin.jsx, so none of this leaks onto the site. */
+[data-admin-theme="dark"] {
+  --color-bg: #14161F;
+  --color-surface: #FFFFFF;
+  --color-line: #E2E5EA;
+  --color-text: #EDEFF4;
+  --color-text-muted: #A2AAB8;
+  color-scheme: dark;
+}
+
+/* A white card is a light island: inside it every token flips back to dark
+   ink on a light inset. This is what makes `text-text` readable on a card
+   AND `bg-bg` a pale grey panel rather than the dark page colour. */
+[data-admin-theme="dark"] .bg-surface,
+[data-admin-theme="dark"] [class*="bg-surface"] {
+  --color-text: #1B2430;
+  --color-text-muted: #5B6675;
+  --color-line: #E2E5EA;
+  --color-bg: #F4F6F8;
+  color-scheme: light;
+}
+
+/* The sidebar is a white surface too — stated explicitly so a future change
+   to the card rule cannot silently darken the navigation. */
+[data-admin-theme="dark"] aside.bg-surface {
+  --color-text: #1B2430;
+  --color-text-muted: #5B6675;
+  --color-bg: #F4F6F8;
+}
+
+/* Tables live inside white cards. */
+[data-admin-theme="dark"] table {
+  --color-text: #1B2430;
+  --color-text-muted: #5B6675;
+}
+
+/* ── Form controls ────────────────────────────────────────────────────────
+   Every input, select and textarea in the panel is a white field with dark
+   ink, a visible neutral border and a readable placeholder — wherever it
+   sits: on a card, on a grey inset, or on the dark shell. Nothing in the
+   panel can render dark-on-dark again. */
+[data-admin-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]),
+[data-admin-theme="dark"] select,
+[data-admin-theme="dark"] textarea {
+  background-color: #FFFFFF;
+  color: #1B2430;
+  border-color: #C7D0DB;
+  caret-color: #1B2430;
+  color-scheme: light;
+}
+
+[data-admin-theme="dark"] input::placeholder,
+[data-admin-theme="dark"] textarea::placeholder {
+  color: #8A94A3;
+  opacity: 1;
+}
+
+/* The dropdown list itself is drawn by the OS — force it light. */
+[data-admin-theme="dark"] select option {
+  background-color: #FFFFFF;
+  color: #1B2430;
+}
+
+[data-admin-theme="dark"] input:focus,
+[data-admin-theme="dark"] select:focus,
+[data-admin-theme="dark"] textarea:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+/* A field nobody may edit still has to be READ. */
+[data-admin-theme="dark"] input:disabled,
+[data-admin-theme="dark"] select:disabled,
+[data-admin-theme="dark"] textarea:disabled,
+[data-admin-theme="dark"] input[readonly],
+[data-admin-theme="dark"] textarea[readonly] {
+  background-color: #EEF1F5;
+  color: #64707F;
+  border-color: #D8DEE6;
+}
+
+/* Native date/time pickers keep a dark glyph on the white field. */
+[data-admin-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator,
+[data-admin-theme="dark"] input[type="time"]::-webkit-calendar-picker-indicator,
+[data-admin-theme="dark"] input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: none;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+/* Checkboxes and radios are drawn by the browser: ask for the light scheme so
+   they never come out as a white tick on a white box. */
+[data-admin-theme="dark"] input[type="checkbox"],
+[data-admin-theme="dark"] input[type="radio"] {
+  accent-color: var(--color-primary);
+  color-scheme: light;
+}
+
+/* The sticky action bar of a form sits on the dark shell, not on a card. */
+[data-admin-theme="dark"] .sticky.bottom-0 {
+  --color-text: #EDEFF4;
+  --color-text-muted: #A2AAB8;
+}
+
+/* ── Category tiles ───────────────────────────────────────────────────────
+   The home-page category icons are drawn as glossy enamel tiles: a coloured
+   gradient body, a bright top highlight, an inner rim and a soft drop shadow,
+   so each glyph reads as a real physical badge rather than a flat outline.
+   A band of light then travels across the tile every few seconds — the
+   "переливання" — and the whole tile tilts slightly on hover. */
+.cat-tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.22),
+    0 6px 14px -6px rgba(20, 24, 29, 0.45);
+}
+
+/* Glossy dome on the upper half of the tile. */
+.cat-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 80% at 50% -20%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 45%);
+  pointer-events: none;
+}
+
+/* The travelling band of light. */
+.cat-tile::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: 0;
+  width: 45%;
+  height: 220%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.7) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-180%) rotate(16deg);
+  pointer-events: none;
+  animation: cat-sheen 4.2s ease-in-out infinite;
+}
+
+/* Each tile starts its sweep at a different moment, so the row shimmers in a
+   wave instead of flashing all at once. */
+.cat-tile--d0::after { animation-delay: 0s; }
+.cat-tile--d1::after { animation-delay: 0.35s; }
+.cat-tile--d2::after { animation-delay: 0.7s; }
+.cat-tile--d3::after { animation-delay: 1.05s; }
+.cat-tile--d4::after { animation-delay: 1.4s; }
+.cat-tile--d5::after { animation-delay: 1.75s; }
+.cat-tile--d6::after { animation-delay: 2.1s; }
+.cat-tile--d7::after { animation-delay: 2.45s; }
+.cat-tile--d8::after { animation-delay: 2.8s; }
+
+@keyframes cat-sheen {
+  0% {
+    transform: translateX(-180%) rotate(16deg);
+  }
+  55%,
+  100% {
+    transform: translateX(320%) rotate(16deg);
+  }
+}
+
+/* The glyph itself is embossed: a light edge above, a dark edge below. */
+.cat-glyph {
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.45)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-tile::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Pulse animation — kept for the Telegram CTA, now used sparingly. */
+@keyframes pulse-cta {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(138, 106, 47, 0.35);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(138, 106, 47, 0);
+    transform: scale(1.02);
+  }
+}
+
+.animate-pulse-cta {
+  animation: pulse-cta 2.4s ease-in-out infinite;
+}
+
+/* ── Home first screen («Market» layout) ──────────────────────────────────
+   The first screen is a dark panel with a warm spotlight in the upper right,
+   two tilted orbit rings and a pair of floating product tiles. Everything is
+   drawn in CSS — no photographs — so the panel stays crisp at any width and
+   the copy never has to wait for an image to load. */
+.hero-stage {
+  background: radial-gradient(circle at 78% 40%, #35323a 0%, #1c1d22 36%, #111216 76%);
+}
+
+/* The spotlight behind the floating tiles. */
+.hero-stage-glow {
+  background: radial-gradient(circle, rgba(201, 164, 92, 0.2) 0%, rgba(201, 164, 92, 0) 70%);
+  filter: blur(28px);
+}
+
+.hero-orbit {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 9999px;
+  transform: rotate(-25deg);
+  pointer-events: none;
+}
+
+.hero-orbit--one {
+  width: 26rem;
+  height: 15rem;
+  right: -3rem;
+  top: 5rem;
+}
+
+.hero-orbit--two {
+  width: 21rem;
+  height: 12rem;
+  right: 0;
+  top: 7.5rem;
+}
+
+/* The tiles drift up and down, very slowly, out of phase with each other. */
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.85rem);
+  }
+}
+
+.hero-float {
+  animation: hero-float 8s ease-in-out infinite;
+}
+
+.hero-float--slow {
+  animation-duration: 10.5s;
+  animation-delay: -3.4s;
+}
+
+/* A dark glass tile — the surface the floating product art sits on. */
+.hero-tile {
+  background: linear-gradient(145deg, #35363d, #1b1c21);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* The phone: a warm screen in a dark frame. */
+.hero-screen {
+  background: linear-gradient(145deg, #c5b8a0, #45434b 45%, #15161b);
+  border: 4px solid #090a0d;
+}
+
+/* The parcel: a brass cube, drawn with clip-path so it reads as a solid box. */
+.hero-cube {
+  clip-path: polygon(50% 0, 100% 22%, 100% 78%, 50% 100%, 0 78%, 0 22%);
+  background: linear-gradient(135deg, #e8c47a, #a9772f);
+}
+
+@keyframes sparkle-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(8deg);
+  }
+}
+
+.sparkle-pulse {
+  animation: sparkle-pulse 3.4s ease-in-out infinite;
+}
+
+/* Section reveal — a section fades up once, the first time it is scrolled
+   into view (see src/features/home/Reveal.jsx). */
+.reveal {
+  opacity: 0;
+  translate: 0 1.25rem;
+  transition:
+    opacity 0.65s ease,
+    translate 0.65s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (max-width: 640px) {
+  .hero-orbit--one {
+    width: 18rem;
+    height: 10rem;
+    right: -5rem;
+    top: 2rem;
+  }
+  .hero-orbit--two {
+    width: 15rem;
+    height: 8rem;
+    right: -3.5rem;
+    top: 3.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-float,
+  .sparkle-pulse {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    translate: 0 0;
+    transition: none;
+  }
+}
+
+/* ── Assistant dock ───────────────────────────────────────────────────────
+   The robot no longer floats over the page: it is a small button in the
+   bottom-right corner, kept off the phone's home bar and the notch by the
+   safe-area insets. Nothing else is placed in that spot, so it cannot cover a
+   price, a "Купити" button or the footer contacts (the component itself hides
+   the dock while the footer is on screen). */
+.assistant-dock {
+  position: fixed;
+  z-index: 40;
+  right: max(0.75rem, env(safe-area-inset-right, 0px));
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* On a wide screen the content column (`.page-col`, 1120px) is centred with
+   empty gutters either side, so the same corner spot already falls OUTSIDE the
+   page column — the dock overlaps nothing at all. No extra rule is needed, and
+   the advertising rails that live in those gutters never reach the bottom
+   corner. */
+
+/* The card appears with a short lift instead of popping into the corner. */
+@keyframes assistant-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.assistant-pop {
+  animation: assistant-pop 0.22s ease-out both;
+  transform-origin: 100% 100%;
+}
+
+/* A very slight bob, so the dock reads as alive without pulling the eye. */
+@keyframes assistant-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.assistant-bob {
+  display: inline-block;
+  animation: assistant-bob 3.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assistant-pop,
+  .assistant-bob {
+    animation: none;
+  }
+}
+
+/* ── Horizontal-overflow guard ────────────────────────────────────────────
+   html/body already clip sideways motion (see the top of this file). These
+   are the three things that still push a phone sideways, pinned here once so
+   no single page has to remember them:
+     · a long unbroken word — a URL, an e-mail, a pasted product code;
+     · a photo or an embed wider than its column;
+     · a flex/grid child that refuses to shrink below its content width. */
+body {
+  overflow-wrap: break-word;
+}
+
+img,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+/* ── The advertising strip: one uploaded picture, every screen ─────────────
+   A strip is the one element of the site whose width comes from DATA — the
+   owner's own numbers for the place, written as three CSS variables and read by
+   three Tailwind utilities (src/lib/bannerFit.js → `AD_CAP_CLASS`):
+
+     below 768px  → --ad-w-mobile    a phone held upright
+     768–1023px   → --ad-w-tablet    a tablet
+     from 1024px  → --ad-w-desktop   the site's own column
+
+   Two things are pinned here, once, so no mount has to remember them:
+
+     · the FALLBACKS below — a strip rendered without its inline variables (a
+       static excerpt, a check script's markup, a page that failed to hydrate)
+       then still fills its column exactly, instead of losing its cap and being
+       able to widen the document;
+
+     · `.ad-strip` — `min-width: 0`, which is the one line that lets a flex or
+       grid parent SHRINK a strip instead of being widened BY it. A grid track
+       otherwise takes the picture's intrinsic width (a 1240px <img> inside a
+       360px phone grid is exactly how a page starts scrolling sideways), and a
+       paid place is the last thing that may cause that.
+
+   Deliberately NO `max-width` here: the three caps above are Tailwind
+   utilities, and an unlayered rule of this file would WIN over them — a strip
+   narrowed in the panel (a 600px tile in a wide grid) would quietly grow back to
+   the full column. The width is the utilities' business; only the shrinking
+   floor is this file's. */
+:root {
+  --ad-w-mobile: 100%;
+  --ad-w-tablet: 100%;
+  --ad-w-desktop: 100%;
+}
+
+.ad-strip {
+  min-width: 0;
+}
+
+.site-shell,
+.site-shell > main {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ── Shell density on a phone ─────────────────────────────────────────────
+   The one place the shell tightens itself. The mobile menu carries a dozen
+   rows, and at body size with 10px of padding it needed a scroll even on a
+   667px-tall screen. `.nav-menu-mobile` is put on the two copies of that list
+   in Header.jsx (the header's own and the floating pill's), so ONE rule sets a
+   denser row rhythm for all of them instead of a class on every row. The green
+   «Додати товар» action is excluded on purpose: it is the primary button of the
+   list and keeps its own weight. */
+.nav-menu-mobile li > a:not([class*='bg-buy']),
+.nav-menu-mobile li > button {
+  font-size: 0.9375rem; /* 15px — still comfortable, four rows lighter */
+  line-height: 1.35;
+  padding-block: 0.45rem;
+}
+
+/* A short screen scrolls the list inside itself instead of pushing the whole
+   header taller than the phone. `vh` comes first for browsers that do not know
+   `dvh`; where it is understood, the collapsing browser bar is subtracted. */
+.nav-menu-mobile {
+  max-height: 78vh;
+  max-height: calc(100dvh - 5rem);
+}
+
+/* ── The ledger table ─────────────────────────────────────────────────────
+   Eight columns of the owner's panel do not fit a 360px phone, and a table
+   that overflows its card is the ONE thing allowed to scroll sideways — but
+   only inside itself, never the page. `<ScrollTable>` (src/components/ui/
+   ScrollTable.jsx) is the only place that draws this frame, so every panel
+   table behaves the same:
+
+     .table-scroll — the scrolling viewport. `overscroll-behavior-x: contain`
+                     stops the page from being dragged along when the table
+                     reaches its end; momentum scrolling is enabled for touch.
+     .table-pin    — the first column stays put while the rest slides under it,
+                     so a row never loses the name it belongs to. The pinned
+                     cell paints the card's own surface, otherwise the sliding
+                     cells would show through it. */
+.table-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  /* Keyboard users scroll a region with tabIndex; the focus ring of
+     `:focus-visible` is drawn inside, not around the whole card. */
+  scrollbar-width: thin;
+}
+
+.table-pin :is(thead th, tbody td):first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  box-shadow: 1px 0 0 var(--color-line);
+}
+
+/* The pinned cell must paint the surface it slides over: a body cell the
+   white of the card, a head cell the pale grey of the column headings — the
+   same two tones the other cells use, taken from the tokens so the panel's
+   dark shell (which flips them inside a white card) needs no special case. */
+.table-pin tbody td:first-child {
+  background-color: var(--color-surface);
+}
+
+.table-pin thead th:first-child {
+  background-color: var(--color-bg);
+}
+
+/* ── A date picker in a narrow cell ───────────────────────────────────────
+   Chrome and Safari give `<input type="date">` a content width of its own —
+   the calendar button, the day/month/year placeholder — and refuse to go
+   below it even inside a `w-full` wrapper. In the two-column filter grid of a
+   phone that width is wider than its track, so the field is the one control
+   that can still cut itself off inside a card (the page itself is clipped by
+   `html, body { overflow-x: clip }` above, which would hide the right edge of
+   the field instead). Allowing the control to shrink below its intrinsic
+   width is what keeps the panel's filters whole at 320px. */
+input[type='date'],
+input[type='datetime-local'],
+input[type='month'],
+input[type='time'] {
+  min-width: 0;
+}
+
+/* The same reasoning for the value the picker draws: in WebKit the inner
+   box keeps the placeholder's width, so it is told to shrink with its field. */
+input[type='date']::-webkit-date-and-time-value,
+input[type='datetime-local']::-webkit-date-and-time-value,
+input[type='month']::-webkit-date-and-time-value,
+input[type='time']::-webkit-date-and-time-value {
+  min-width: 0;
+  text-align: left;
+}

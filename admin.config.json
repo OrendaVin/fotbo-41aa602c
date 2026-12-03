@@ -1,0 +1,6886 @@
+{
+  "password": "nWazJ55DIKLr_A9OZiqAMxBm",
+  "privateCollections": [
+    "carts",
+    "orders",
+    "bannerOrders",
+    "adOrderEvents",
+    "adsPaymentEvents",
+    "users",
+    "sessions",
+    "paymentClaims",
+    "conversations",
+    "messages",
+    "authSettings",
+    "favorites",
+    "jobApplications",
+    "blocks",
+    "promotions",
+    "moderationLog",
+    "wallets",
+    "walletTransactions",
+    "topupRequests",
+    "paymentRequests",
+    "bannerRequests",
+    "bannerHistory",
+    "bannerScheduler",
+    "bannerScheduleTicks",
+    "adSlotHistory",
+    "bannerFormSettings",
+    "tariffPurchases",
+    "tariffOrders",
+    "tariffOrderEvents",
+    "orderReceipts",
+    "tariffSubscriptions",
+    "promotionAllocations",
+    "promotionPricing",
+    "promotionTariffs",
+    "promotionPriceHistory",
+    "adPromotions",
+    "adPromotionEvents",
+    "adOrderPriceSnapshots",
+    "productBanners",
+    "listingQuota",
+    "listingQuotaLedger",
+    "paymentSettings",
+    "bannerPaymentSettings",
+    "bannerPaymentSettingsHistory",
+    "telegramSettings",
+    "telegramOutbox",
+    "auditLog",
+    "adminNotifications",
+    "userNotifications",
+    "telegramNotification",
+    "telegramErrorLog"
+  ],
+  "publicPostCollections": [
+    "carts",
+    "paymentClaims",
+    "jobApplications",
+    "bannerRequests"
+  ],
+  "groups": [
+    {
+      "id": "tariffs",
+      "label": "Тарифи та просування",
+      "order": 0
+    },
+    {
+      "id": "moderation",
+      "label": "Модерація та перевірка",
+      "order": 1
+    },
+    {
+      "id": "users",
+      "label": "Користувачі та доступ",
+      "order": 2
+    },
+    {
+      "id": "catalog",
+      "label": "Каталог і контент",
+      "order": 3
+    },
+    {
+      "id": "promotion",
+      "label": "Просування та реклама",
+      "order": 4
+    },
+    {
+      "id": "communication",
+      "label": "Спілкування",
+      "order": 5
+    },
+    {
+      "id": "sales",
+      "label": "Замовлення та оплата",
+      "order": 6
+    },
+    {
+      "id": "settings",
+      "label": "Налаштування",
+      "order": 7
+    }
+  ],
+  "resources": {
+    "homepageBlocks": {
+      "label": "Блоки головної",
+      "labelSingular": "Блок",
+      "group": "catalog",
+      "order": 19,
+      "description": "Смуги, з яких збирається головна сторінка: банер, категорії, швидкі дії, нові оголошення, реклама, «як це працює», переваги, магазини, питання, смуга зв’язку. Тут ви показуєте або ховаєте смугу, міняєте її місце та кількість оголошень у ній.",
+      "labelKey": "label",
+      "listFields": [
+        "label",
+        "key",
+        "visible",
+        "sortOrder",
+        "itemsLimit"
+      ],
+      "searchFields": [
+        "label",
+        "key"
+      ],
+      "filters": [
+        {
+          "name": "visible",
+          "label": "Показується",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Кожен рядок — одна смуга головної. «Показується» ховає смугу з сайту, не видаляючи її з панелі: увімкнете назад — смуга повернеться на своє місце. «Порядок» ставить смуги одна за одною: менше число — вище на сторінці. «Скільки показувати» обмежує кількість карток у смузі (1–60; 0 — смуга без списку, як банер). «Свій заголовок» замінює вбудовану назву смуги. Для смуги швидких дій колонка «Дії» перелічує потрібні пункти через кому: sell, buy, rent, exchange, give, job. Порожній перелік повертає всі шість."
+        },
+        {
+          "name": "label",
+          "label": "Назва смуги в панелі",
+          "type": "text",
+          "required": true,
+          "hint": "Так, як смуга називається у цьому списку: «Нові оголошення»."
+        },
+        {
+          "name": "key",
+          "label": "Яка це смуга",
+          "type": "select",
+          "required": true,
+          "hint": "Технічний ключ смуги. Не змінюйте його в наявних рядках — сайт шукає смугу саме за ним.",
+          "options": [
+            {
+              "value": "hero",
+              "label": "Головний банер (перший екран)"
+            },
+            {
+              "value": "categories",
+              "label": "Популярні категорії"
+            },
+            {
+              "value": "quickActions",
+              "label": "Швидкі дії"
+            },
+            {
+              "value": "newListings",
+              "label": "Нові оголошення"
+            },
+            {
+              "value": "promoted",
+              "label": "Рекомендовані (VIP і ТОП)"
+            },
+            {
+              "value": "adSlotTop",
+              "label": "Реклама під банером"
+            },
+            {
+              "value": "howItWorks",
+              "label": "Як працює MARKET"
+            },
+            {
+              "value": "sellerCta",
+              "label": "Пропозиція продавцю"
+            },
+            {
+              "value": "benefits",
+              "label": "Переваги платформи"
+            },
+            {
+              "value": "adSlotMid",
+              "label": "Реклама всередині сторінки"
+            },
+            {
+              "value": "sellers",
+              "label": "Магазини продавців"
+            },
+            {
+              "value": "faq",
+              "label": "Часті питання"
+            },
+            {
+              "value": "cta",
+              "label": "Смуга зв’язку"
+            }
+          ]
+        },
+        {
+          "name": "visible",
+          "label": "Показується на головній",
+          "type": "boolean",
+          "onLabel": "Показується",
+          "offLabel": "Схована"
+        },
+        {
+          "name": "sortOrder",
+          "label": "Порядок на сторінці",
+          "type": "number",
+          "hint": "Менше число — вище: 10 банер, 20 категорії, 30 швидкі дії…"
+        },
+        {
+          "name": "itemsLimit",
+          "label": "Скільки показувати",
+          "type": "number",
+          "hint": "Кількість карток у смузі, 1–60. 0 — смуга без списку."
+        },
+        {
+          "name": "titleOverride",
+          "label": "Свій заголовок",
+          "type": "text",
+          "hint": "Порожньо — вбудована назва. «Свіже сьогодні» замінить «Нові оголошення»."
+        },
+        {
+          "name": "actions",
+          "label": "Дії у смузі",
+          "type": "text",
+          "hint": "Лише для смуги швидких дій: sell, buy, rent, exchange, give, job — через кому, у потрібному порядку."
+        },
+        {
+          "name": "slotKey",
+          "label": "Рекламне місце",
+          "type": "select",
+          "from": "adSlots",
+          "hint": "Лише для рекламних смуг: яке місце вони показують."
+        },
+        {
+          "name": "layout",
+          "label": "Вигляд списку",
+          "type": "select",
+          "options": [
+            {
+              "value": "grid",
+              "label": "Сітка карток"
+            },
+            {
+              "value": "rows",
+              "label": "Ряди (VIP / ТОП)"
+            },
+            {
+              "value": "strip",
+              "label": "Одна смуга"
+            }
+          ]
+        }
+      ]
+    },
+    "homeCategories": {
+      "label": "Категорії головної",
+      "labelSingular": "Плитка",
+      "group": "catalog",
+      "order": 20,
+      "description": "Плитки категорій під банером і підкатегорії в кожній плитці. Тут змінюється назва, порядок, видимість і те, який зріз каталогу відкриває плитка.",
+      "labelKey": "name",
+      "listFields": [
+        "name",
+        "parentSlug",
+        "sortOrder",
+        "visible",
+        "query"
+      ],
+      "searchFields": [
+        "name",
+        "slug",
+        "query"
+      ],
+      "filters": [
+        {
+          "name": "visible",
+          "label": "Показується",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "helpText",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Рядок без «Коду плитки-батька» — це плитка в сітці. Рядок із кодом батька — це підкатегорія всередині плитки («Седани» в «Автомобілях»). «Куди веде» — параметри каталогу через &, наприклад category=cars&q=седан; порожньо — адреса з коду сайту. «Код» не змінюйте в наявних рядках: за ним плитка знаходить свої налаштування та свої підкатегорії. «Показується» ховає плитку з головної, не видаляючи її."
+        },
+        {
+          "name": "name",
+          "label": "Назва",
+          "type": "text",
+          "required": true,
+          "hint": "Так, як побачить відвідувач: «Автомобілі», «Седани»."
+        },
+        {
+          "name": "slug",
+          "label": "Код",
+          "type": "text",
+          "hint": "Латиницею, без пробілів: cars, cars-sedan. Для наявних категорій краще не змінювати."
+        },
+        {
+          "name": "parentSlug",
+          "label": "Код плитки-батька",
+          "type": "text",
+          "hint": "Порожньо — це плитка в сітці. «cars» — це підкатегорія в «Автомобілях»."
+        },
+        {
+          "name": "query",
+          "label": "Куди веде",
+          "type": "text",
+          "hint": "Параметри каталогу: category=cars&q=седан. Порожньо — адреса з коду сайту."
+        },
+        {
+          "name": "icon",
+          "label": "Значок",
+          "type": "select",
+          "options": [
+            {
+              "value": "boxes",
+              "label": "Бокси"
+            },
+            {
+              "value": "pallets",
+              "label": "Палети"
+            },
+            {
+              "value": "car",
+              "label": "Автомобіль"
+            },
+            {
+              "value": "home",
+              "label": "Дім"
+            },
+            {
+              "value": "briefcase",
+              "label": "Робота"
+            },
+            {
+              "value": "chip",
+              "label": "Мікросхема (техніка)"
+            },
+            {
+              "value": "phone",
+              "label": "Телефон"
+            },
+            {
+              "value": "laptop",
+              "label": "Ноутбук"
+            },
+            {
+              "value": "toy",
+              "label": "Іграшка"
+            },
+            {
+              "value": "hanger",
+              "label": "Одяг"
+            },
+            {
+              "value": "sofa",
+              "label": "Меблі"
+            },
+            {
+              "value": "tools",
+              "label": "Інструменти"
+            },
+            {
+              "value": "wheel",
+              "label": "Колесо"
+            },
+            {
+              "value": "gear",
+              "label": "Послуги"
+            },
+            {
+              "value": "paw",
+              "label": "Тварини"
+            },
+            {
+              "value": "dumbbell",
+              "label": "Спорт"
+            },
+            {
+              "value": "bag",
+              "label": "Сумка"
+            },
+            {
+              "value": "grid",
+              "label": "Сітка (інше)"
+            }
+          ]
+        },
+        {
+          "name": "hint",
+          "label": "Підпис під назвою",
+          "type": "text",
+          "hint": "Один короткий рядок: «Авто й запчастини»."
+        },
+        {
+          "name": "imageUrl",
+          "label": "Фото плитки",
+          "type": "image",
+          "hint": "Не обов’язково: без фото плитка показує значок. Фото — горизонтальне або квадратне."
+        },
+        {
+          "name": "sortOrder",
+          "label": "Порядок",
+          "type": "number",
+          "hint": "Менше число — лівіше у сітці. У підкатегорій — вище у списку плитки."
+        },
+        {
+          "name": "visible",
+          "label": "Показується",
+          "type": "boolean",
+          "onLabel": "Показується",
+          "offLabel": "Схована"
+        }
+      ]
+    },
+    "adSlots": {
+      "label": "Рекламні місця",
+      "labelSingular": "Місце",
+      "group": "promotion",
+      "order": 4,
+      "description": "Місця, куди продається реклама: смуги головної, каталогу, сторінки оголошення, магазинів та інформаційних сторінок. Сторінку, розташування, ширину й пропорцію резервує сам макет сайту — тут змінюється назва, порядок, показ на комп’ютері й телефоні та відкритість місця.",
+      "labelKey": "label",
+      "listFields": [
+        "label",
+        "key",
+        "pageType",
+        "position",
+        "visible"
+      ],
+      "searchFields": [
+        "label",
+        "key",
+        "description",
+        "pageType",
+        "position"
+      ],
+      "filters": [
+        {
+          "name": "visible",
+          "label": "Відкрите для реклами",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Місце показує один банер за раз — саме тому сайт не заростає рекламою. Сторінку, розташування, ширину й пропорцію визначає макет, а код місця — те, за чим сайт його знаходить: ці значення тут не редагуються, бо банер поза ними просто не мав би де стояти. «Місце активне» ховає банер із сайту, залишаючи саме місце, його налаштування та історію в панелі. «Показувати на телефоні» вимикає смугу лише на вузьких екранах."
+        },
+        {
+          "name": "label",
+          "label": "Назва місця",
+          "type": "text",
+          "required": true,
+          "hint": "Так місце називається в панелі та в заявці рекламодавця."
+        },
+        {
+          "name": "description",
+          "label": "Опис для рекламодавця",
+          "type": "textarea",
+          "hint": "Одне-два речення про те, де стоїть місце і хто його побачить."
+        },
+        {
+          "name": "deviceDesktop",
+          "label": "Показувати на комп’ютері",
+          "type": "boolean",
+          "onLabel": "Показується",
+          "offLabel": "Вимкнено на комп’ютері"
+        },
+        {
+          "name": "deviceMobile",
+          "label": "Показувати на телефоні",
+          "type": "boolean",
+          "onLabel": "Показується",
+          "offLabel": "Вимкнено на телефоні"
+        },
+        {
+          "name": "visible",
+          "label": "Місце активне",
+          "type": "boolean",
+          "onLabel": "Активне",
+          "offLabel": "Вимкнене"
+        },
+        {
+          "name": "sortOrder",
+          "label": "Порядок у списку",
+          "type": "number",
+          "hint": "Менше число — вище у списку місць."
+        }
+      ]
+    },
+    "adBanners": {
+      "label": "Рекламні банери головної",
+      "labelSingular": "Банери",
+      "group": "promotion",
+      "order": 5,
+      "description": "Платні банери: картинка, посилання й строк показу. Банери з минулим строком зникають із сайту самі — прибирати їх вручну не треба.",
+      "labelKey": "title",
+      "listFields": [
+        "title",
+        "slotKey",
+        "startsAt",
+        "endsAt",
+        "enabled"
+      ],
+      "searchFields": [
+        "title",
+        "href",
+        "orderId"
+      ],
+      "filters": [
+        {
+          "name": "enabled",
+          "label": "Увімкнений",
+          "type": "boolean"
+        },
+        {
+          "name": "slotKey",
+          "label": "Місце",
+          "type": "select",
+          "from": "adSlots"
+        }
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Банер показується лише тоді, коли він увімкнений І сьогоднішня дата входить у строк «з … по …». Дата початку в майбутньому — банер чекає; строк минув — банер зникає з сайту сам. Вимкнений банер лишається в панелі, але не показується. «Номер замовлення» — рахунок, за яким рекламу оплачено, щоб було видно, хто за неї заплатив."
+        },
+        {
+          "name": "title",
+          "label": "Назва банера",
+          "type": "text",
+          "required": true,
+          "hint": "Для панелі: «Реклама шин — листопад»."
+        },
+        {
+          "name": "slotKey",
+          "label": "Рекламне місце",
+          "type": "select",
+          "from": "adSlots",
+          "required": true
+        },
+        {
+          "name": "imageUrl",
+          "label": "Зображення банера",
+          "type": "image",
+          "hint": "Горизонтальна картинка під пропорцію місця (зазвичай 6:1). Без фото банер не показується."
+        },
+        {
+          "name": "href",
+          "label": "Куди веде посилання",
+          "type": "text",
+          "hint": "Адреса на сайті (/catalog?category=cars) або зовнішня (https://…). Порожньо — банер без переходу."
+        },
+        {
+          "name": "startsAt",
+          "label": "Показувати з",
+          "type": "date",
+          "hint": "Порожньо — показувати одразу."
+        },
+        {
+          "name": "endsAt",
+          "label": "Показувати по",
+          "type": "date",
+          "hint": "Порожньо — без обмеження строку. Дата включно."
+        },
+        {
+          "name": "enabled",
+          "label": "Увімкнений",
+          "type": "boolean",
+          "onLabel": "Увімкнений",
+          "offLabel": "Вимкнений"
+        },
+        {
+          "name": "sortOrder",
+          "label": "Порядок у місці",
+          "type": "number",
+          "hint": "Якщо в місці кілька банерів — показується перший."
+        },
+        {
+          "name": "orderId",
+          "label": "Номер замовлення",
+          "type": "text",
+          "hint": "Рахунок, за яким рекламу оплачено."
+        }
+      ]
+    },
+    "tariffPlans": {
+      "label": "Тарифні пакети",
+      "labelSingular": "Пакет",
+      "group": "tariffs",
+      "order": 1,
+      "description": "Пакети публікацій, які продавець купує на сторінці «Тарифи та просування»: скільки об’явлень входить, скільки VIP і ТОП та на скільки днів.",
+      "labelKey": "name",
+      "listFields": [
+        "name",
+        "price",
+        "listings",
+        "durationDays",
+        "promotionSlots",
+        "isPopular",
+        "active"
+      ],
+      "searchFields": [
+        "name",
+        "slug",
+        "tagline"
+      ],
+      "filters": [
+        {
+          "name": "active",
+          "label": "На продажу",
+          "type": "boolean"
+        },
+        {
+          "name": "isPopular",
+          "label": "Рекомендовані",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Пакет — це скільки об’явлень продавець може опублікувати за одну покупку. Ціна, кількість публікацій, вкладені VIP і ТОП та термін їх дії — усе тут. Пакет FREE показується на сторінці першим і зазвичай безкоштовний: це те, що отримує кожен новий продавець. Вимкніть «На продажу», щоб пакет зник зі сторінки, але залишився в панелі. Галочка «Рекомендований пакет» піднімає картку й ставить на неї позначку «Найпопулярніший» — оберіть лише один пакет. Ціни в цих пакетах — стартова пропозиція з вашого макета тарифів, їх можна змінити будь-коли."
+        },
+        {
+          "name": "name",
+          "label": "Назва пакета",
+          "type": "text",
+          "required": true,
+          "hint": "Так, як побачить продавець: FREE, START, STANDARD, BUSINESS, PREMIUM."
+        },
+        {
+          "name": "slug",
+          "label": "Код пакета",
+          "type": "text",
+          "hint": "Латиницею, без пробілів: start. Використовується в покупках і в історії — краще не змінювати після першого продажу."
+        },
+        {
+          "name": "tagline",
+          "label": "Короткий підпис",
+          "type": "text",
+          "hint": "Один рядок під назвою: «Для регулярних продажів товарів і послуг»."
+        },
+        {
+          "name": "price",
+          "label": "Ціна пакета (грн)",
+          "type": "money",
+          "currency": "UAH",
+          "required": true,
+          "hint": "0 — безкоштовний пакет: на картці буде написано «Безкоштовно»."
+        },
+        {
+          "name": "currency",
+          "label": "Валюта",
+          "type": "text"
+        },
+        {
+          "name": "listings",
+          "label": "Скільки об’явлень входить",
+          "type": "number",
+          "hint": "Ліміт активних об’явлень продавця з цим пакетом. FREE зазвичай 2."
+        },
+        {
+          "name": "promotionSlots",
+          "label": "Скільки VIP або ТОП включено",
+          "type": "number",
+          "hint": "Скільки розміщень у перших рядах продавець отримує разом із пакетом. 0 — просування в пакет не входить."
+        },
+        {
+          "name": "promotionDays",
+          "label": "На скільки днів включене просування",
+          "type": "number",
+          "hint": "Термін дії кожного включеного VIP або ТОП. Порожньо або 0 — просування не входить."
+        },
+        {
+          "name": "durationDays",
+          "label": "Строк дії пакета (днів)",
+          "type": "number",
+          "hint": "Скільки днів діє пакет після підтвердження оплати. 0 — без обмеження строку (так працює FREE)."
+        },
+        {
+          "name": "vipCount",
+          "label": "Скільки VIP-розміщень входить",
+          "type": "number",
+          "hint": "Продавець сам обирає об’явлення, яке піднімає у VIP. 0 — VIP у пакет не входить."
+        },
+        {
+          "name": "topCount",
+          "label": "Скільки ТОП-розміщень входить",
+          "type": "number",
+          "hint": "Скільки разів продавець може підняти власне об’явлення в ТОП за цим пакетом."
+        },
+        {
+          "name": "placementDays",
+          "label": "На скільки днів діє одне VIP або ТОП",
+          "type": "number",
+          "hint": "Термін одного розміщення, яке продавець активує самостійно. Зазвичай 7."
+        },
+        {
+          "name": "priority",
+          "label": "Пріоритетне просування",
+          "type": "boolean",
+          "onLabel": "Входить у пакет",
+          "offLabel": "Не входить"
+        },
+        {
+          "name": "features",
+          "label": "Що входить у пакет",
+          "type": "list",
+          "placeholder": "3 публікації",
+          "hint": "Рядки з галочкою на картці пакета. Пишіть коротко, по одному пункту в рядку. Порядок рядків зберігається."
+        },
+        {
+          "name": "isPopular",
+          "label": "Рекомендований пакет",
+          "type": "boolean",
+          "onLabel": "Позначений «Найпопулярніший»",
+          "offLabel": "Звичайний пакет"
+        },
+        {
+          "name": "sortOrder",
+          "label": "Порядок на сторінці",
+          "type": "number",
+          "hint": "Менше число — лівіше на сторінці: FREE 1, START 2, STANDARD 3…"
+        },
+        {
+          "name": "active",
+          "label": "На продажу",
+          "type": "boolean",
+          "onLabel": "Продається",
+          "offLabel": "Знято з продажу"
+        }
+      ]
+    },
+    "promotionServices": {
+      "label": "Послуги просування",
+      "labelSingular": "Послуга",
+      "group": "tariffs",
+      "order": 2,
+      "description": "Окремі платні послуги понад пакет: VIP, ТОП, виділення в розділі та разова публікація. Саме ці ціни продавець бачить у таблиці на сторінці «Тарифи та просування».",
+      "labelKey": "name",
+      "listFields": [
+        "name",
+        "price",
+        "durationDays",
+        "active"
+      ],
+      "searchFields": [
+        "name",
+        "description"
+      ],
+      "filters": [
+        {
+          "name": "active",
+          "label": "На продажу",
+          "type": "boolean"
+        },
+        {
+          "name": "placement",
+          "label": "Місце показу",
+          "type": "select",
+          "options": [
+            {
+              "value": "vip",
+              "label": "VIP — перший ряд головної"
+            },
+            {
+              "value": "top",
+              "label": "ТОП — другий ряд головної"
+            },
+            {
+              "value": "category",
+              "label": "Виділення в розділі"
+            },
+            {
+              "value": "listing",
+              "label": "Разова публікація"
+            }
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Послуга купується окремо від пакета — коли VIP або ТОП понад ліміт, коли потрібне одне додаткове об’явлення або коли пакет уже вичерпано. Термін і ціну призначаєте ви. Вимкнена послуга зникає зі сторінки тарифів, і продавець не може її купити."
+        },
+        {
+          "name": "name",
+          "label": "Назва послуги",
+          "type": "text",
+          "required": true,
+          "hint": "«VIP-розміщення об’явлення», «Виділення в розділі»."
+        },
+        {
+          "name": "slug",
+          "label": "Код послуги",
+          "type": "text",
+          "hint": "Латиницею: vip, top, category, listing. Краще не змінювати після першої покупки."
+        },
+        {
+          "name": "description",
+          "label": "Опис",
+          "type": "textarea",
+          "hint": "Що саме отримує продавець. Цей текст стоїть у рядку таблиці на сторінці тарифів."
+        },
+        {
+          "name": "placement",
+          "label": "Місце показу",
+          "type": "select",
+          "options": [
+            {
+              "value": "vip",
+              "label": "VIP — перший ряд головної"
+            },
+            {
+              "value": "top",
+              "label": "ТОП — другий ряд головної"
+            },
+            {
+              "value": "category",
+              "label": "Виділення в розділі каталогу"
+            },
+            {
+              "value": "listing",
+              "label": "Разова публікація в каталозі"
+            }
+          ],
+          "hint": "Де саме на сайті показується об’явлення, за яке заплатили."
+        },
+        {
+          "name": "durationDays",
+          "label": "Термін дії, днів",
+          "type": "number",
+          "hint": "Скільки днів послуга діє після оплати: 7 або 30."
+        },
+        {
+          "name": "price",
+          "label": "Ціна (грн)",
+          "type": "money",
+          "currency": "UAH",
+          "required": true
+        },
+        {
+          "name": "currency",
+          "label": "Валюта",
+          "type": "text"
+        },
+        {
+          "name": "sortOrder",
+          "label": "Порядок у таблиці",
+          "type": "number"
+        },
+        {
+          "name": "active",
+          "label": "На продажу",
+          "type": "boolean",
+          "onLabel": "Продається",
+          "offLabel": "Знято з продажу"
+        }
+      ]
+    },
+    "tariffPurchases": {
+      "label": "Покупки тарифів",
+      "labelSingular": "Покупка",
+      "group": "tariffs",
+      "order": 3,
+      "description": "Історія покупок пакетів і послуг: хто, що і за скільки купив, як оплатив і чи підтверджено оплату.",
+      "labelKey": [
+        "itemLabel",
+        "amount"
+      ],
+      "listFields": [
+        "createdAt",
+        "userName",
+        "itemLabel",
+        "amount",
+        "paymentMethod",
+        "status"
+      ],
+      "searchFields": [
+        "userName",
+        "userEmail",
+        "itemLabel",
+        "reference"
+      ],
+      "filters": [
+        {
+          "name": "kind",
+          "label": "Що купують",
+          "type": "select",
+          "options": [
+            {
+              "value": "plan",
+              "label": "Пакет публікацій"
+            },
+            {
+              "value": "service",
+              "label": "Послуга просування"
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "label": "Стан оплати",
+          "type": "select",
+          "options": [
+            {
+              "value": "pending",
+              "label": "Чекає оплати"
+            },
+            {
+              "value": "paid",
+              "label": "Оплачено"
+            },
+            {
+              "value": "cancelled",
+              "label": "Скасовано"
+            },
+            {
+              "value": "refunded",
+              "label": "Повернено"
+            }
+          ]
+        }
+      ],
+      "statusField": "status",
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Кожна покупка пакета чи послуги залишає тут запис: що купили, за скільки, з балансу чи карткою. «Оплачено» означає, що гроші вже надійшли і ліміт об’явлень або просування увімкнено. «Чекає оплати» — продавець обрав пакет, але переказ ще не підтверджено: такі оплати видно в розділі «Оплати карткою». Кілька перших записів — демонстраційні, з поміткою в нотатці; їх можна видалити."
+        },
+        {
+          "name": "itemLabel",
+          "label": "Що купили",
+          "type": "text",
+          "hint": "«Пакет START — 3 публікації» або «VIP-розміщення об’явлення — 7 днів»."
+        },
+        {
+          "name": "kind",
+          "label": "Тип покупки",
+          "type": "select",
+          "options": [
+            {
+              "value": "plan",
+              "label": "Пакет публікацій"
+            },
+            {
+              "value": "service",
+              "label": "Послуга просування"
+            }
+          ]
+        },
+        {
+          "name": "planId",
+          "label": "Пакет",
+          "type": "select",
+          "from": "tariffPlans",
+          "labelKey": "name",
+          "hint": "Заповнюйте для покупки пакета."
+        },
+        {
+          "name": "serviceId",
+          "label": "Послуга",
+          "type": "select",
+          "from": "promotionServices",
+          "labelKey": "name",
+          "hint": "Заповнюйте для покупки послуги просування."
+        },
+        {
+          "name": "userId",
+          "label": "Продавець",
+          "type": "select",
+          "from": "users",
+          "labelKey": "name"
+        },
+        {
+          "name": "userName",
+          "label": "Ім’я покупця",
+          "type": "text"
+        },
+        {
+          "name": "userEmail",
+          "label": "Електронна пошта",
+          "type": "text"
+        },
+        {
+          "name": "amount",
+          "label": "Сума (грн)",
+          "type": "money",
+          "currency": "UAH"
+        },
+        {
+          "name": "paymentMethod",
+          "label": "Спосіб оплати",
+          "type": "select",
+          "options": [
+            {
+              "value": "balance",
+              "label": "З балансу"
+            },
+            {
+              "value": "card",
+              "label": "Карткою (переказ)"
+            },
+            {
+              "value": "admin",
+              "label": "Нараховано вручну"
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "label": "Стан оплати",
+          "type": "select",
+          "required": true,
+          "options": [
+            {
+              "value": "pending",
+              "label": "Чекає оплати"
+            },
+            {
+              "value": "paid",
+              "label": "Оплачено"
+            },
+            {
+              "value": "cancelled",
+              "label": "Скасовано"
+            },
+            {
+              "value": "refunded",
+              "label": "Повернено"
+            }
+          ]
+        },
+        {
+          "name": "reference",
+          "label": "Код покупки",
+          "type": "text",
+          "hint": "Код у коментарі до переказу, якщо платили карткою."
+        },
+        {
+          "name": "note",
+          "label": "Нотатка",
+          "type": "textarea"
+        },
+        {
+          "name": "createdAt",
+          "label": "Коли",
+          "type": "readonly"
+        }
+      ]
+    },
+    "blocks": {
+      "label": "Блок-лист",
+      "labelSingular": "Блокування",
+      "group": "users",
+      "order": 4,
+      "description": "Люди, яким закрито доступ до сайту: за поштою, номером телефону, пристроєм, IP-адресою або акаунтом. Блокування діє одразу — і на вхід, і на подання об’явлень.",
+      "labelKey": "value",
+      "listFields": [
+        "type",
+        "value",
+        "reason",
+        "active",
+        "createdAt"
+      ],
+      "searchFields": [
+        "value",
+        "label",
+        "reason",
+        "note"
+      ],
+      "filters": [
+        {
+          "name": "active",
+          "label": "Активні",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Оберіть, що саме блокуєте, і вкажіть значення. Пошта й телефон перевіряються на формат, а номер зберігається в одному вигляді — тому «067 214 55 08» і «+380672145508» це одне блокування. Вимкніть «Блокування активне», щоб зняти його, не видаляючи запис. Швидка форма з підказками та пошуком — у розділі «Блок-лист» на бічній панелі."
+        },
+        {
+          "name": "type",
+          "label": "Що блокуємо",
+          "type": "select",
+          "required": true,
+          "options": [
+            {
+              "value": "email",
+              "label": "Електронна пошта"
+            },
+            {
+              "value": "phone",
+              "label": "Номер телефону"
+            },
+            {
+              "value": "device",
+              "label": "Пристрій і браузер"
+            },
+            {
+              "value": "ip",
+              "label": "IP-адреса"
+            },
+            {
+              "value": "user",
+              "label": "Акаунт"
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "label": "Значення",
+          "type": "text",
+          "required": true,
+          "hint": "Пошта, номер телефону, ключ пристрою або IP-адреса — те, що блокуємо. Пристрій зручніше блокувати кнопкою в картці покупця."
+        },
+        {
+          "name": "reason",
+          "label": "Причина",
+          "type": "text",
+          "hint": "Цю фразу побачить заблокований користувач, тому пишіть коротко й по суті."
+        },
+        {
+          "name": "note",
+          "label": "Нотатка для себе",
+          "type": "textarea",
+          "hint": "Скільки скарг, що саме сталося — бачите тільки ви."
+        },
+        {
+          "name": "active",
+          "label": "Блокування активне",
+          "type": "boolean",
+          "onLabel": "Активне",
+          "offLabel": "Вимкнене"
+        },
+        {
+          "name": "userId",
+          "label": "Акаунт (ID)",
+          "type": "text",
+          "hint": "Заповніть, якщо блокуєте конкретний акаунт."
+        },
+        {
+          "name": "createdAt",
+          "label": "Створено",
+          "type": "readonly"
+        }
+      ]
+    },
+    "paymentRequests": {
+      "label": "Оплати карткою",
+      "labelSingular": "Оплата",
+      "group": "sales",
+      "order": 3,
+      "description": "Замовлення й просування, які покупець оплачує переказом на картку. Підтвердьте надходження — і замовлення піде в роботу, а просування увімкнеться.",
+      "labelKey": [
+        "title",
+        "amount"
+      ],
+      "listFields": [
+        "kindLabel",
+        "serviceLabel",
+        "userName",
+        "amount",
+        "status",
+        "createdAt"
+      ],
+      "searchFields": [
+        "title",
+        "userName",
+        "userEmail",
+        "reference",
+        "serviceLabel",
+        "paymentPurpose"
+      ],
+      "filters": [
+        {
+          "name": "kind",
+          "label": "Що оплачують",
+          "type": "select",
+          "options": [
+            {
+              "value": "order",
+              "label": "Замовлення"
+            },
+            {
+              "value": "promotion",
+              "label": "Просування"
+            },
+            {
+              "value": "banner",
+              "label": "Банерна реклама"
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "label": "Стан",
+          "type": "select",
+          "options": [
+            {
+              "value": "pending",
+              "label": "Чекає переказу"
+            },
+            {
+              "value": "claimed",
+              "label": "На перевірці"
+            },
+            {
+              "value": "confirmed",
+              "label": "Підтверджено"
+            },
+            {
+              "value": "rejected",
+              "label": "Відхилено"
+            },
+            {
+              "value": "cancelled",
+              "label": "Скасовано"
+            }
+          ]
+        }
+      ],
+      "statusField": "status",
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Коли на балансі покупця не вистачає грошей, оплата переходить на картку: сайт показує йому ваші реквізити, суму та код. Покупець переказує гроші, додає квитанцію і натискає «Я переказав(ла)» — і заявка з’являється тут. Перевірте надходження у застосунку банку (код — у коментарі до переказу) і натисніть «Підтвердити» на екрані «Оплати карткою»: тоді замовлення перейде в «Підтверджене», а просування увімкнеться. «Відхилити» нічого не активує. Послуги просування оплачуються окремою сторінкою: покупець бачить обране об’явлення, послугу, термін, призначення платежу та реквізити вашої картки."
+        },
+        {
+          "name": "kindLabel",
+          "label": "Що оплачують",
+          "type": "text"
+        },
+        {
+          "name": "title",
+          "label": "За що",
+          "type": "text",
+          "hint": "Номер замовлення або назва об’явлення."
+        },
+        {
+          "name": "reference",
+          "label": "Код у коментарі до переказу",
+          "type": "text"
+        },
+        {
+          "name": "serviceLabel",
+          "label": "Послуга",
+          "type": "text",
+          "hint": "Що саме купує продавець: VIP-розміщення, ТОП-розміщення, місце в ряді каталогу або банер."
+        },
+        {
+          "name": "durationDays",
+          "label": "Термін, днів",
+          "type": "number",
+          "hint": "Скільки днів діє послуга після підтвердження."
+        },
+        {
+          "name": "collection",
+          "label": "Розділ каталогу",
+          "type": "text",
+          "hint": "Де стоїть об’явлення, за яке заплатили."
+        },
+        {
+          "name": "paymentPurpose",
+          "label": "Призначення платежу",
+          "type": "textarea",
+          "hint": "Цей рядок покупець пише в коментарі до переказу. За ним ви знаходите платіж у застосунку банку — він же надрукований на екрані оплати."
+        },
+        {
+          "name": "receiptUrl",
+          "label": "Квитанція про оплату",
+          "type": "text",
+          "hint": "Посилання на фото або PDF, який прикріпив покупець (починається з /uploads/). Порожньо — квитанцію ще не додано, тоді перевіряйте надходження за кодом у коментарі."
+        },
+        {
+          "name": "amount",
+          "label": "Сума (грн)",
+          "type": "money",
+          "currency": "UAH"
+        },
+        {
+          "name": "userName",
+          "label": "Покупець",
+          "type": "text"
+        },
+        {
+          "name": "userEmail",
+          "label": "Електронна пошта",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "label": "Стан оплати",
+          "type": "select",
+          "required": true,
+          "options": [
+            {
+              "value": "pending",
+              "label": "Чекає переказу"
+            },
+            {
+              "value": "claimed",
+              "label": "На перевірці"
+            },
+            {
+              "value": "confirmed",
+              "label": "Підтверджено"
+            },
+            {
+              "value": "rejected",
+              "label": "Відхилено"
+            },
+            {
+              "value": "cancelled",
+              "label": "Скасовано"
+            }
+          ]
+        },
+        {
+          "name": "note",
+          "label": "Нотатка",
+          "type": "textarea",
+          "hint": "Причина відхилення або коментар для себе."
+        },
+        {
+          "name": "claimedAt",
+          "label": "Покупець підтвердив переказ",
+          "type": "readonly"
+        },
+        {
+          "name": "decidedAt",
+          "label": "Рішення ухвалено",
+          "type": "readonly"
+        },
+        {
+          "name": "createdAt",
+          "label": "Створено",
+          "type": "readonly"
+        }
+      ]
+    },
+    "wallets": {
+      "label": "Гаманці",
+      "labelSingular": "Гаманець",
+      "group": "sales",
+      "order": 4,
+      "description": "Баланс кожного акаунта. Поповнюється покупцем у кабінеті, витрачається на просування об’явлень.",
+      "labelKey": "userId",
+      "listFields": [
+        "userId",
+        "balance",
+        "currency",
+        "updatedAt"
+      ],
+      "searchFields": [
+        "userId"
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Баланс змінюється лише разом із записом в історії — тому сума тут завжди збігається з «Історією балансу». Поповнення та витрати робить сам покупець у своєму кабінеті; правте баланс вручну лише для повернення коштів, і тоді додайте пояснення в історію."
+        },
+        {
+          "name": "userId",
+          "label": "Акаунт",
+          "type": "select",
+          "from": "users",
+          "labelKey": "name",
+          "required": true,
+          "hint": "Кому належить баланс. Один акаунт — один гаманець."
+        },
+        {
+          "name": "balance",
+          "label": "Баланс (грн)",
+          "type": "money",
+          "currency": "UAH"
+        },
+        {
+          "name": "currency",
+          "label": "Валюта",
+          "type": "text"
+        },
+        {
+          "name": "updatedAt",
+          "label": "Оновлено",
+          "type": "readonly"
+        }
+      ]
+    },
+    "walletTransactions": {
+      "label": "Історія балансу",
+      "labelSingular": "Операція",
+      "group": "sales",
+      "order": 5,
+      "description": "Кожне поповнення, бонус і витрата з балансу — з датою, сумою та поясненням. Записи створюються самі.",
+      "labelKey": "description",
+      "listFields": [
+        "createdAt",
+        "type",
+        "amount",
+        "balanceAfter",
+        "description"
+      ],
+      "searchFields": [
+        "description",
+        "userId"
+      ],
+      "filters": [
+        {
+          "name": "type",
+          "label": "Тип операції",
+          "type": "select",
+          "options": [
+            {
+              "value": "topup",
+              "label": "Поповнення"
+            },
+            {
+              "value": "bonus",
+              "label": "Бонус"
+            },
+            {
+              "value": "expense",
+              "label": "Витрата"
+            },
+            {
+              "value": "refund",
+              "label": "Повернення"
+            }
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Це журнал руху грошей: поповнення, бонуси за акцією та витрати на просування. Записи створюються автоматично, тому змінювати їх не потрібно — тут ви перевіряєте, скільки і коли зайшло та куди пішло."
+        },
+        {
+          "name": "userId",
+          "label": "Акаунт",
+          "type": "select",
+          "from": "users",
+          "labelKey": "name"
+        },
+        {
+          "name": "type",
+          "label": "Тип",
+          "type": "select",
+          "options": [
+            {
+              "value": "topup",
+              "label": "Поповнення"
+            },
+            {
+              "value": "bonus",
+              "label": "Бонус"
+            },
+            {
+              "value": "expense",
+              "label": "Витрата"
+            },
+            {
+              "value": "refund",
+              "label": "Повернення"
+            }
+          ]
+        },
+        {
+          "name": "amount",
+          "label": "Сума (грн)",
+          "type": "money",
+          "currency": "UAH"
+        },
+        {
+          "name": "balanceAfter",
+          "label": "Баланс після",
+          "type": "money",
+          "currency": "UAH"
+        },
+        {
+          "name": "description",
+          "label": "Опис",
+          "type": "text"
+        },
+        {
+          "name": "method",
+          "label": "Спосіб оплати",
+          "type": "text"
+        },
+        {
+          "name": "createdAt",
+          "label": "Коли",
+          "type": "readonly"
+        }
+      ]
+    },
+    "promotions": {
+      "label": "Просування",
+      "labelSingular": "Просування",
+      "group": "promotion",
+      "order": 1,
+      "description": "Платні підняття об’явлень у VIP і ТОП. Ціни, терміни та перемикачі рядів — на екрані «Просування»; тут ви бачите всі покупки та їхній стан.",
+      "labelKey": "listingName",
+      "listFields": [
+        "listingName",
+        "tier",
+        "price",
+        "status",
+        "endAt"
+      ],
+      "searchFields": [
+        "listingName"
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Кожне об’явлення публікується в звичайному режимі, а VIP і ТОП — платне підняття, яке продавець купує вже після публікації: з балансу, а якщо його не вистачає — карткою. Ціни, терміни дії та вмикання рядів налаштовуються на екрані «Просування» (розділ «Просування та реклама»). Тут ви бачите історію покупок; зняти просування достроково зручніше кнопкою «Зняти» на тому ж екрані."
+        },
+        {
+          "name": "listingName",
+          "label": "Об’явлення",
+          "type": "text"
+        },
+        {
+          "name": "collection",
+          "label": "Розділ каталогу",
+          "type": "text"
+        },
+        {
+          "name": "tier",
+          "label": "Ряд на головній",
+          "type": "select",
+          "options": [
+            {
+              "value": "vip",
+              "label": "VIP — перший ряд"
+            },
+            {
+              "value": "top",
+              "label": "ТОП — другий ряд"
+            }
+          ],
+          "hint": "VIP показується першим рядком головної, ТОП — другим. Нижче йдуть усі інші об’явлення."
+        },
+        {
+          "name": "plan",
+          "label": "Термін",
+          "type": "select",
+          "options": [
+            {
+              "value": "3d",
+              "label": "3 дні"
+            },
+            {
+              "value": "7d",
+              "label": "7 днів"
+            },
+            {
+              "value": "14d",
+              "label": "14 днів"
+            },
+            {
+              "value": "30d",
+              "label": "30 днів"
+            }
+          ]
+        },
+        {
+          "name": "placement",
+          "label": "Місце показу",
+          "type": "select",
+          "options": [
+            {
+              "value": "top",
+              "label": "ТОП каталогу"
+            },
+            {
+              "value": "category",
+              "label": "Виділення в розділі"
+            },
+            {
+              "value": "home",
+              "label": "Головна сторінка"
+            }
+          ]
+        },
+        {
+          "name": "price",
+          "label": "Сплачено (грн)",
+          "type": "money",
+          "currency": "UAH"
+        },
+        {
+          "name": "status",
+          "label": "Стан",
+          "type": "select",
+          "options": [
+            {
+              "value": "active",
+              "label": "Активне"
+            },
+            {
+              "value": "expired",
+              "label": "Завершилось"
+            },
+            {
+              "value": "cancelled",
+              "label": "Скасоване"
+            }
+          ]
+        },
+        {
+          "name": "startAt",
+          "label": "Початок",
+          "type": "date"
+        },
+        {
+          "name": "endAt",
+          "label": "Кінець",
+          "type": "date"
+        },
+        {
+          "name": "createdAt",
+          "label": "Куплено",
+          "type": "readonly"
+        }
+      ]
+    },
+    "moderationLog": {
+      "label": "Журнал перевірки",
+      "labelSingular": "Запис журналу",
+      "group": "moderation",
+      "order": 4,
+      "description": "Історія рішень: що автоматична перевірка знайшла в об’явленні і як вирішили ви. Записи створюються самі — тут їх можна прочитати й видалити.",
+      "labelKey": "listingName",
+      "listFields": [
+        "listingName",
+        "action",
+        "score",
+        "actor",
+        "createdAt"
+      ],
+      "searchFields": [
+        "listingName"
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Кожне рішення залишає запис: що знайшла автоматична перевірка, скільки було балів підозрілості та хто вирішив. Це допомагає зрозуміти, чому об’явлення потрапило в чергу."
+        },
+        {
+          "name": "listingName",
+          "label": "Об’явлення",
+          "type": "text"
+        },
+        {
+          "name": "collection",
+          "label": "Розділ",
+          "type": "text"
+        },
+        {
+          "name": "action",
+          "label": "Рішення",
+          "type": "select",
+          "options": [
+            {
+              "value": "auto_pending",
+              "label": "Автоперевірка: на розгляд"
+            },
+            {
+              "value": "approved",
+              "label": "Схвалено"
+            },
+            {
+              "value": "rejected",
+              "label": "Відхилено"
+            }
+          ]
+        },
+        {
+          "name": "reasons",
+          "label": "Що знайшла перевірка",
+          "type": "list"
+        },
+        {
+          "name": "note",
+          "label": "Коментар",
+          "type": "text"
+        },
+        {
+          "name": "score",
+          "label": "Бал підозрілості",
+          "type": "number"
+        },
+        {
+          "name": "actor",
+          "label": "Хто вирішив",
+          "type": "text"
+        },
+        {
+          "name": "createdAt",
+          "label": "Коли",
+          "type": "readonly"
+        }
+      ]
+    },
+    "boxes": {
+      "label": "Бокси",
+      "labelSingular": "Бокс",
+      "group": "catalog",
+      "order": 3,
+      "description": "Позиції каталогу в розділі «Бокси». Саме ці картки покупець бачить на головній сторінці та в каталозі.",
+      "labelKey": "name",
+      "listFields": [
+        "images",
+        "name",
+        "price",
+        "country",
+        "inStock",
+        "featured"
+      ],
+      "searchFields": [
+        "name",
+        "description",
+        "country"
+      ],
+      "filters": [
+        {
+          "name": "inStock",
+          "label": "Наявність",
+          "type": "boolean"
+        },
+        {
+          "name": "featured",
+          "label": "Рекомендовані",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Бокс — це картка товару на сайті. Заповніть назву, ціну та опис, завантажте фото — і позиція одразу з’явиться в каталозі. У блоці «Характеристики» додавайте рядки так, як їх побачить покупець на сторінці товару. Вимкніть «В наявності», щоб покупець бачив, що товар тимчасово відсутній, але картка залишилась на сайті."
+        },
+        {
+          "name": "name",
+          "label": "Назва боксу",
+          "type": "text",
+          "required": true,
+          "hint": "Так, як побачить покупець: «Бокс електроніки зі США»."
+        },
+        {
+          "name": "slug",
+          "label": "Адреса сторінки",
+          "type": "text",
+          "hint": "Латиницею, без пробілів: box-electronics-usa. Використовується в посиланні на товар."
+        },
+        {
+          "name": "description",
+          "label": "Опис",
+          "type": "textarea",
+          "hint": "Що всередині боксу, стан товару, для кого підійде."
+        },
+        {
+          "name": "price",
+          "label": "Ціна (грн)",
+          "type": "money",
+          "currency": "UAH",
+          "required": true
+        },
+        {
+          "name": "country",
+          "label": "Країна походження",
+          "type": "text",
+          "hint": "Наприклад: США, Німеччина, Чехія."
+        },
+        {
+          "name": "condition",
+          "label": "Стан товару",
+          "type": "select",
+          "options": [
+            {
+              "value": "new",
+              "label": "Новий"
+            },
+            {
+              "value": "used",
+              "label": "Вживаний"
+            },
+            {
+              "value": "refurbished",
+              "label": "Відновлений"
+            },
+            {
+              "value": "openbox",
+              "label": "Відкрита упаковка"
+            },
+            {
+              "value": "damaged",
+              "label": "З дефектом"
+            }
+          ]
+        },
+        {
+          "name": "quantity",
+          "label": "Кількість",
+          "type": "number",
+          "hint": "Скільки одиниць товару в наявності."
+        },
+        {
+          "name": "delivery",
+          "label": "Доставка",
+          "type": "text",
+          "hint": "Наприклад: «Нова пошта, 2-5 днів» або «Самовивіз»."
+        },
+        {
+          "name": "bargaining",
+          "label": "Можливий торг",
+          "type": "boolean",
+          "onLabel": "Торг можливий",
+          "offLabel": "Фіксована ціна"
+        },
+        {
+          "name": "specs",
+          "label": "Характеристики",
+          "type": "list",
+          "placeholder": "Вага: ~4 кг",
+          "hint": "Рядки, які покупець бачить у блоці «Характеристики» на сторінці товару. Пишіть у форматі «Назва: значення» — «Походження: США», «Вага: ~4 кг». Додавайте, змінюйте, видаляйте та переставляйте рядки стрілками — порядок на сайті буде такий самий."
+        },
+        {
+          "name": "attr_boxType",
+          "label": "Тип боксу",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "Мікс електроніки",
+              "label": "Мікс електроніки"
+            },
+            {
+              "value": "Побутова техніка",
+              "label": "Побутова техніка"
+            },
+            {
+              "value": "Аксесуари",
+              "label": "Аксесуари"
+            },
+            {
+              "value": "Одяг та взуття",
+              "label": "Одяг та взуття"
+            },
+            {
+              "value": "Мікс",
+              "label": "Мікс"
+            }
+          ]
+        },
+        {
+          "name": "attr_weight",
+          "label": "Вага",
+          "group": "Характеристики",
+          "type": "number"
+        },
+        {
+          "name": "attr_itemsCount",
+          "label": "Кількість одиниць",
+          "group": "Характеристики",
+          "type": "number"
+        },
+        {
+          "name": "images",
+          "label": "Фото та відео",
+          "type": "files",
+          "accept": "image/*,video/*",
+          "max": 8,
+          "hint": "До 8 фото. Перше фото стає обкладинкою картки — його бачить покупець у каталозі. Можна додати ще й коротке відео."
+        },
+        {
+          "name": "video",
+          "label": "Відео товару",
+          "type": "files",
+          "accept": "video/*",
+          "hint": "Короткий ролик про товар — MP4, MOV або WEBM. Покупець побачить його у галереї на сторінці товару, а картка в каталозі отримає позначку «Відео»."
+        },
+        {
+          "name": "inStock",
+          "label": "В наявності",
+          "type": "boolean",
+          "onLabel": "Є в наявності",
+          "offLabel": "Немає в наявності"
+        },
+        {
+          "name": "featured",
+          "label": "Рекомендований",
+          "type": "boolean",
+          "onLabel": "Показувати як рекомендований",
+          "offLabel": "Звичайна позиція"
+        },
+        {
+          "name": "sellerId",
+          "label": "Продавець",
+          "type": "select",
+          "from": "sellers",
+          "hint": "Порожньо — товар ваш власний. Якщо вибрано магазин, на сторінці товару покупець побачить продавця і зможе написати йому в чат."
+        },
+        {
+          "name": "moderationStatus",
+          "label": "Перевірка товару",
+          "type": "select",
+          "options": [
+            {
+              "value": "pending",
+              "label": "На перевірці"
+            },
+            {
+              "value": "approved",
+              "label": "Схвалено"
+            },
+            {
+              "value": "rejected",
+              "label": "Відхилено"
+            }
+          ],
+          "hint": "Товар продавця показується покупцям лише зі статусом «Схвалено»."
+        },
+        {
+          "name": "rejectionReason",
+          "label": "Причина відхилення",
+          "type": "textarea",
+          "hint": "Побачить продавець у своєму кабінеті."
+        }
+      ]
+    },
+    "pallets": {
+      "label": "Палети",
+      "labelSingular": "Палета",
+      "group": "catalog",
+      "order": 4,
+      "description": "Позиції каталогу в розділі «Палети» — оптові партії електроніки.",
+      "labelKey": "name",
+      "listFields": [
+        "images",
+        "name",
+        "price",
+        "country",
+        "inStock",
+        "featured"
+      ],
+      "searchFields": [
+        "name",
+        "description",
+        "country"
+      ],
+      "filters": [
+        {
+          "name": "inStock",
+          "label": "Наявність",
+          "type": "boolean"
+        },
+        {
+          "name": "featured",
+          "label": "Рекомендовані",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Палета — велика партія товару. Поля ті самі, що й у боксів: назва, ціна, опис, фото та характеристики. Палети показуються в каталозі окремою категорією."
+        },
+        {
+          "name": "name",
+          "label": "Назва палети",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "label": "Адреса сторінки",
+          "type": "text",
+          "hint": "Латиницею, без пробілів: pallet-electronics-europe."
+        },
+        {
+          "name": "description",
+          "label": "Опис",
+          "type": "textarea",
+          "hint": "Склад партії, кількість одиниць, вага, стан товару."
+        },
+        {
+          "name": "price",
+          "label": "Ціна (грн)",
+          "type": "money",
+          "currency": "UAH",
+          "required": true
+        },
+        {
+          "name": "country",
+          "label": "Країна походження",
+          "type": "text"
+        },
+        {
+          "name": "condition",
+          "label": "Стан товару",
+          "type": "select",
+          "options": [
+            {
+              "value": "new",
+              "label": "Новий"
+            },
+            {
+              "value": "used",
+              "label": "Вживаний"
+            },
+            {
+              "value": "refurbished",
+              "label": "Відновлений"
+            },
+            {
+              "value": "openbox",
+              "label": "Відкрита упаковка"
+            },
+            {
+              "value": "damaged",
+              "label": "З дефектом"
+            }
+          ]
+        },
+        {
+          "name": "quantity",
+          "label": "Кількість",
+          "type": "number"
+        },
+        {
+          "name": "delivery",
+          "label": "Доставка",
+          "type": "text"
+        },
+        {
+          "name": "bargaining",
+          "label": "Можливий торг",
+          "type": "boolean",
+          "onLabel": "Торг можливий",
+          "offLabel": "Фіксована ціна"
+        },
+        {
+          "name": "specs",
+          "label": "Характеристики",
+          "type": "list",
+          "placeholder": "Кількість: ~80-120 одиниць",
+          "hint": "Рядки, які покупець бачить у блоці «Характеристики» на сторінці палети. Формат «Назва: значення» — «Кількість: ~80-120 одиниць», «Вага: ~45 кг». Порядок рядків зберігається."
+        },
+        {
+          "name": "attr_palletType",
+          "label": "Тип палети",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "Мікс електроніки",
+              "label": "Мікс електроніки"
+            },
+            {
+              "value": "Побутова техніка",
+              "label": "Побутова техніка"
+            },
+            {
+              "value": "Аксесуари",
+              "label": "Аксесуари"
+            },
+            {
+              "value": "Одяг та взуття",
+              "label": "Одяг та взуття"
+            },
+            {
+              "value": "Мікс",
+              "label": "Мікс"
+            }
+          ]
+        },
+        {
+          "name": "attr_palletSize",
+          "label": "Розмір палети",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "Європалета 120×80",
+              "label": "Європалета 120×80"
+            },
+            {
+              "value": "120×100",
+              "label": "120×100"
+            },
+            {
+              "value": "120×120",
+              "label": "120×120"
+            },
+            {
+              "value": "Інший",
+              "label": "Інший"
+            }
+          ]
+        },
+        {
+          "name": "attr_weight",
+          "label": "Вага",
+          "group": "Характеристики",
+          "type": "number"
+        },
+        {
+          "name": "attr_itemsCount",
+          "label": "Кількість одиниць",
+          "group": "Характеристики",
+          "type": "number"
+        },
+        {
+          "name": "images",
+          "label": "Фото та відео",
+          "type": "files",
+          "accept": "image/*,video/*",
+          "max": 8,
+          "hint": "До 8 фото. Перше фото стає обкладинкою картки — його бачить покупець у каталозі."
+        },
+        {
+          "name": "video",
+          "label": "Відео товару",
+          "type": "files",
+          "accept": "video/*",
+          "hint": "Короткий ролик про товар — MP4, MOV або WEBM. Покупець побачить його у галереї на сторінці товару, а картка в каталозі отримає позначку «Відео»."
+        },
+        {
+          "name": "inStock",
+          "label": "В наявності",
+          "type": "boolean",
+          "onLabel": "Є в наявності",
+          "offLabel": "Немає в наявності"
+        },
+        {
+          "name": "featured",
+          "label": "Рекомендований",
+          "type": "boolean",
+          "onLabel": "Показувати як рекомендований",
+          "offLabel": "Звичайна позиція"
+        },
+        {
+          "name": "sellerId",
+          "label": "Продавець",
+          "type": "select",
+          "from": "sellers",
+          "hint": "Порожньо — товар ваш власний. Якщо вибрано магазин, покупець побачить продавця на сторінці товару."
+        },
+        {
+          "name": "moderationStatus",
+          "label": "Перевірка товару",
+          "type": "select",
+          "options": [
+            {
+              "value": "pending",
+              "label": "На перевірці"
+            },
+            {
+              "value": "approved",
+              "label": "Схвалено"
+            },
+            {
+              "value": "rejected",
+              "label": "Відхилено"
+            }
+          ],
+          "hint": "Товар продавця показується покупцям лише зі статусом «Схвалено»."
+        },
+        {
+          "name": "rejectionReason",
+          "label": "Причина відхилення",
+          "type": "textarea",
+          "hint": "Побачить продавець у своєму кабінеті."
+        }
+      ]
+    },
+    "electronics": {
+      "label": "Електроніка",
+      "labelSingular": "Товар",
+      "group": "catalog",
+      "order": 5,
+      "description": "Товари в категорії «Електроніка» — смартфони, ноутбуки, планшети, навушники та аксесуари.",
+      "labelKey": "name",
+      "listFields": [
+        "images",
+        "name",
+        "price",
+        "inStock",
+        "featured"
+      ],
+      "searchFields": [
+        "name",
+        "description"
+      ],
+      "filters": [
+        {
+          "name": "inStock",
+          "label": "Наявність",
+          "type": "boolean"
+        },
+        {
+          "name": "featured",
+          "label": "Рекомендовані",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "name",
+          "label": "Назва",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "label": "Адреса сторінки",
+          "type": "text"
+        },
+        {
+          "name": "description",
+          "label": "Опис",
+          "type": "textarea"
+        },
+        {
+          "name": "price",
+          "label": "Ціна (грн)",
+          "type": "money",
+          "currency": "UAH",
+          "required": true
+        },
+        {
+          "name": "condition",
+          "label": "Стан",
+          "type": "select",
+          "options": [
+            {
+              "value": "new",
+              "label": "Новий"
+            },
+            {
+              "value": "used",
+              "label": "Вживаний"
+            },
+            {
+              "value": "refurbished",
+              "label": "Відновлений"
+            },
+            {
+              "value": "openbox",
+              "label": "Відкрита упаковка"
+            },
+            {
+              "value": "damaged",
+              "label": "З дефектом"
+            }
+          ]
+        },
+        {
+          "name": "quantity",
+          "label": "Кількість",
+          "type": "number"
+        },
+        {
+          "name": "delivery",
+          "label": "Доставка",
+          "type": "text"
+        },
+        {
+          "name": "bargaining",
+          "label": "Торг",
+          "type": "boolean"
+        },
+        {
+          "name": "attr_brand",
+          "label": "Бренд",
+          "group": "Характеристики",
+          "type": "text"
+        },
+        {
+          "name": "attr_model",
+          "label": "Модель",
+          "group": "Характеристики",
+          "type": "text"
+        },
+        {
+          "name": "attr_storage",
+          "label": "Пам’ять",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "32 ГБ",
+              "label": "32 ГБ"
+            },
+            {
+              "value": "64 ГБ",
+              "label": "64 ГБ"
+            },
+            {
+              "value": "128 ГБ",
+              "label": "128 ГБ"
+            },
+            {
+              "value": "256 ГБ",
+              "label": "256 ГБ"
+            },
+            {
+              "value": "512 ГБ",
+              "label": "512 ГБ"
+            },
+            {
+              "value": "1 ТБ",
+              "label": "1 ТБ"
+            },
+            {
+              "value": "2 ТБ",
+              "label": "2 ТБ"
+            }
+          ]
+        },
+        {
+          "name": "attr_color",
+          "label": "Колір",
+          "group": "Характеристики",
+          "type": "text"
+        },
+        {
+          "name": "attr_warranty",
+          "label": "Гарантія",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "Без гарантії",
+              "label": "Без гарантії"
+            },
+            {
+              "value": "14 днів",
+              "label": "14 днів"
+            },
+            {
+              "value": "1 місяць",
+              "label": "1 місяць"
+            },
+            {
+              "value": "3 місяці",
+              "label": "3 місяці"
+            },
+            {
+              "value": "6 місяців",
+              "label": "6 місяців"
+            },
+            {
+              "value": "12 місяців",
+              "label": "12 місяців"
+            }
+          ]
+        },
+        {
+          "name": "images",
+          "label": "Фото та відео",
+          "type": "files",
+          "accept": "image/*,video/*",
+          "max": 8
+        },
+        {
+          "name": "video",
+          "label": "Відео товару",
+          "type": "files",
+          "accept": "video/*",
+          "hint": "Короткий ролик про товар — MP4, MOV або WEBM. Покупець побачить його у галереї на сторінці товару, а картка в каталозі отримає позначку «Відео»."
+        },
+        {
+          "name": "inStock",
+          "label": "В наявності",
+          "type": "boolean"
+        },
+        {
+          "name": "featured",
+          "label": "Рекомендований",
+          "type": "boolean"
+        },
+        {
+          "name": "sellerId",
+          "label": "Продавець",
+          "type": "select",
+          "from": "sellers"
+        },
+        {
+          "name": "moderationStatus",
+          "label": "Перевірка",
+          "type": "select",
+          "options": [
+            {
+              "value": "pending",
+              "label": "На перевірці"
+            },
+            {
+              "value": "approved",
+              "label": "Схвалено"
+            },
+            {
+              "value": "rejected",
+              "label": "Відхилено"
+            }
+          ]
+        }
+      ]
+    },
+    "clothing": {
+      "label": "Одяг",
+      "labelSingular": "Товар",
+      "group": "catalog",
+      "order": 6,
+      "description": "Товари в категорії «Одяг».",
+      "labelKey": "name",
+      "listFields": [
+        "images",
+        "name",
+        "price",
+        "inStock",
+        "featured"
+      ],
+      "searchFields": [
+        "name",
+        "description"
+      ],
+      "filters": [
+        {
+          "name": "inStock",
+          "label": "Наявність",
+          "type": "boolean"
+        },
+        {
+          "name": "featured",
+          "label": "Рекомендовані",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "name",
+          "label": "Назва",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "label": "Адреса сторінки",
+          "type": "text"
+        },
+        {
+          "name": "description",
+          "label": "Опис",
+          "type": "textarea"
+        },
+        {
+          "name": "price",
+          "label": "Ціна (грн)",
+          "type": "money",
+          "currency": "UAH",
+          "required": true
+        },
+        {
+          "name": "condition",
+          "label": "Стан",
+          "type": "select",
+          "options": [
+            {
+              "value": "new",
+              "label": "Новий"
+            },
+            {
+              "value": "used",
+              "label": "Вживаний"
+            }
+          ]
+        },
+        {
+          "name": "quantity",
+          "label": "Кількість",
+          "type": "number"
+        },
+        {
+          "name": "delivery",
+          "label": "Доставка",
+          "type": "text"
+        },
+        {
+          "name": "bargaining",
+          "label": "Торг",
+          "type": "boolean"
+        },
+        {
+          "name": "attr_brand",
+          "label": "Бренд",
+          "group": "Характеристики",
+          "type": "text"
+        },
+        {
+          "name": "attr_gender",
+          "label": "Для кого",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "Жіноче",
+              "label": "Жіноче"
+            },
+            {
+              "value": "Чоловіче",
+              "label": "Чоловіче"
+            },
+            {
+              "value": "Унісекс",
+              "label": "Унісекс"
+            },
+            {
+              "value": "Дитяче",
+              "label": "Дитяче"
+            }
+          ]
+        },
+        {
+          "name": "attr_size",
+          "label": "Розмір",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "XXS",
+              "label": "XXS"
+            },
+            {
+              "value": "XS",
+              "label": "XS"
+            },
+            {
+              "value": "S",
+              "label": "S"
+            },
+            {
+              "value": "M",
+              "label": "M"
+            },
+            {
+              "value": "L",
+              "label": "L"
+            },
+            {
+              "value": "XL",
+              "label": "XL"
+            },
+            {
+              "value": "XXL",
+              "label": "XXL"
+            },
+            {
+              "value": "3XL",
+              "label": "3XL"
+            },
+            {
+              "value": "4XL",
+              "label": "4XL"
+            }
+          ]
+        },
+        {
+          "name": "attr_color",
+          "label": "Колір",
+          "group": "Характеристики",
+          "type": "text"
+        },
+        {
+          "name": "attr_material",
+          "label": "Матеріал",
+          "group": "Характеристики",
+          "type": "text"
+        },
+        {
+          "name": "images",
+          "label": "Фото та відео",
+          "type": "files",
+          "accept": "image/*,video/*",
+          "max": 8
+        },
+        {
+          "name": "video",
+          "label": "Відео товару",
+          "type": "files",
+          "accept": "video/*",
+          "hint": "Короткий ролик про товар — MP4, MOV або WEBM. Покупець побачить його у галереї на сторінці товару, а картка в каталозі отримає позначку «Відео»."
+        },
+        {
+          "name": "inStock",
+          "label": "В наявності",
+          "type": "boolean"
+        },
+        {
+          "name": "featured",
+          "label": "Рекомендований",
+          "type": "boolean"
+        },
+        {
+          "name": "sellerId",
+          "label": "Продавець",
+          "type": "select",
+          "from": "sellers"
+        },
+        {
+          "name": "moderationStatus",
+          "label": "Перевірка",
+          "type": "select",
+          "options": [
+            {
+              "value": "pending",
+              "label": "На перевірці"
+            },
+            {
+              "value": "approved",
+              "label": "Схвалено"
+            },
+            {
+              "value": "rejected",
+              "label": "Відхилено"
+            }
+          ]
+        }
+      ]
+    },
+    "shoes": {
+      "label": "Взуття",
+      "labelSingular": "Товар",
+      "group": "catalog",
+      "order": 7,
+      "description": "Товари в категорії «Взуття».",
+      "labelKey": "name",
+      "listFields": [
+        "images",
+        "name",
+        "price",
+        "inStock",
+        "featured"
+      ],
+      "searchFields": [
+        "name",
+        "description"
+      ],
+      "filters": [
+        {
+          "name": "inStock",
+          "label": "Наявність",
+          "type": "boolean"
+        },
+        {
+          "name": "featured",
+          "label": "Рекомендовані",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "name",
+          "label": "Назва",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "label": "Адреса сторінки",
+          "type": "text"
+        },
+        {
+          "name": "description",
+          "label": "Опис",
+          "type": "textarea"
+        },
+        {
+          "name": "price",
+          "label": "Ціна (грн)",
+          "type": "money",
+          "currency": "UAH",
+          "required": true
+        },
+        {
+          "name": "condition",
+          "label": "Стан",
+          "type": "select",
+          "options": [
+            {
+              "value": "new",
+              "label": "Новий"
+            },
+            {
+              "value": "used",
+              "label": "Вживаний"
+            }
+          ]
+        },
+        {
+          "name": "quantity",
+          "label": "Кількість",
+          "type": "number"
+        },
+        {
+          "name": "delivery",
+          "label": "Доставка",
+          "type": "text"
+        },
+        {
+          "name": "bargaining",
+          "label": "Торг",
+          "type": "boolean"
+        },
+        {
+          "name": "attr_brand",
+          "label": "Бренд",
+          "group": "Характеристики",
+          "type": "text"
+        },
+        {
+          "name": "attr_gender",
+          "label": "Для кого",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "Жіноче",
+              "label": "Жіноче"
+            },
+            {
+              "value": "Чоловіче",
+              "label": "Чоловіче"
+            },
+            {
+              "value": "Унісекс",
+              "label": "Унісекс"
+            },
+            {
+              "value": "Дитяче",
+              "label": "Дитяче"
+            }
+          ]
+        },
+        {
+          "name": "attr_size",
+          "label": "Розмір (EU)",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "35",
+              "label": "35"
+            },
+            {
+              "value": "36",
+              "label": "36"
+            },
+            {
+              "value": "37",
+              "label": "37"
+            },
+            {
+              "value": "38",
+              "label": "38"
+            },
+            {
+              "value": "39",
+              "label": "39"
+            },
+            {
+              "value": "40",
+              "label": "40"
+            },
+            {
+              "value": "41",
+              "label": "41"
+            },
+            {
+              "value": "42",
+              "label": "42"
+            },
+            {
+              "value": "43",
+              "label": "43"
+            },
+            {
+              "value": "44",
+              "label": "44"
+            },
+            {
+              "value": "45",
+              "label": "45"
+            },
+            {
+              "value": "46",
+              "label": "46"
+            },
+            {
+              "value": "47",
+              "label": "47"
+            }
+          ]
+        },
+        {
+          "name": "attr_color",
+          "label": "Колір",
+          "group": "Характеристики",
+          "type": "text"
+        },
+        {
+          "name": "attr_material",
+          "label": "Матеріал",
+          "group": "Характеристики",
+          "type": "text"
+        },
+        {
+          "name": "images",
+          "label": "Фото та відео",
+          "type": "files",
+          "accept": "image/*,video/*",
+          "max": 8
+        },
+        {
+          "name": "video",
+          "label": "Відео товару",
+          "type": "files",
+          "accept": "video/*",
+          "hint": "Короткий ролик про товар — MP4, MOV або WEBM. Покупець побачить його у галереї на сторінці товару, а картка в каталозі отримає позначку «Відео»."
+        },
+        {
+          "name": "inStock",
+          "label": "В наявності",
+          "type": "boolean"
+        },
+        {
+          "name": "featured",
+          "label": "Рекомендований",
+          "type": "boolean"
+        },
+        {
+          "name": "sellerId",
+          "label": "Продавець",
+          "type": "select",
+          "from": "sellers"
+        },
+        {
+          "name": "moderationStatus",
+          "label": "Перевірка",
+          "type": "select",
+          "options": [
+            {
+              "value": "pending",
+              "label": "На перевірці"
+            },
+            {
+              "value": "approved",
+              "label": "Схвалено"
+            },
+            {
+              "value": "rejected",
+              "label": "Відхилено"
+            }
+          ]
+        }
+      ]
+    },
+    "furniture": {
+      "label": "Меблі",
+      "labelSingular": "Товар",
+      "group": "catalog",
+      "order": 8,
+      "description": "Товари в категорії «Меблі».",
+      "labelKey": "name",
+      "listFields": [
+        "images",
+        "name",
+        "price",
+        "inStock",
+        "featured"
+      ],
+      "searchFields": [
+        "name",
+        "description"
+      ],
+      "filters": [
+        {
+          "name": "inStock",
+          "label": "Наявність",
+          "type": "boolean"
+        },
+        {
+          "name": "featured",
+          "label": "Рекомендовані",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "name",
+          "label": "Назва",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "label": "Адреса сторінки",
+          "type": "text"
+        },
+        {
+          "name": "description",
+          "label": "Опис",
+          "type": "textarea"
+        },
+        {
+          "name": "price",
+          "label": "Ціна (грн)",
+          "type": "money",
+          "currency": "UAH",
+          "required": true
+        },
+        {
+          "name": "condition",
+          "label": "Стан",
+          "type": "select",
+          "options": [
+            {
+              "value": "new",
+              "label": "Новий"
+            },
+            {
+              "value": "used",
+              "label": "Вживаний"
+            }
+          ]
+        },
+        {
+          "name": "quantity",
+          "label": "Кількість",
+          "type": "number"
+        },
+        {
+          "name": "delivery",
+          "label": "Доставка",
+          "type": "text"
+        },
+        {
+          "name": "bargaining",
+          "label": "Торг",
+          "type": "boolean"
+        },
+        {
+          "name": "attr_furnitureType",
+          "label": "Тип меблів",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "Диван",
+              "label": "Диван"
+            },
+            {
+              "value": "Ліжко",
+              "label": "Ліжко"
+            },
+            {
+              "value": "Шафа",
+              "label": "Шафа"
+            },
+            {
+              "value": "Стіл",
+              "label": "Стіл"
+            },
+            {
+              "value": "Стілець",
+              "label": "Стілець"
+            },
+            {
+              "value": "Комод",
+              "label": "Комод"
+            },
+            {
+              "value": "Кухня",
+              "label": "Кухня"
+            },
+            {
+              "value": "Офісні меблі",
+              "label": "Офісні меблі"
+            },
+            {
+              "value": "Інше",
+              "label": "Інше"
+            }
+          ]
+        },
+        {
+          "name": "attr_material",
+          "label": "Матеріал",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "Дерево",
+              "label": "Дерево"
+            },
+            {
+              "value": "МДФ",
+              "label": "МДФ"
+            },
+            {
+              "value": "Метал",
+              "label": "Метал"
+            },
+            {
+              "value": "Скло",
+              "label": "Скло"
+            },
+            {
+              "value": "Тканина",
+              "label": "Тканина"
+            },
+            {
+              "value": "Шкіра",
+              "label": "Шкіра"
+            },
+            {
+              "value": "Комбінований",
+              "label": "Комбінований"
+            }
+          ]
+        },
+        {
+          "name": "attr_dimensions",
+          "label": "Розміри (Ш×В×Г)",
+          "group": "Характеристики",
+          "type": "text"
+        },
+        {
+          "name": "attr_color",
+          "label": "Колір",
+          "group": "Характеристики",
+          "type": "text"
+        },
+        {
+          "name": "images",
+          "label": "Фото та відео",
+          "type": "files",
+          "accept": "image/*,video/*",
+          "max": 8
+        },
+        {
+          "name": "video",
+          "label": "Відео товару",
+          "type": "files",
+          "accept": "video/*",
+          "hint": "Короткий ролик про товар — MP4, MOV або WEBM. Покупець побачить його у галереї на сторінці товару, а картка в каталозі отримає позначку «Відео»."
+        },
+        {
+          "name": "inStock",
+          "label": "В наявності",
+          "type": "boolean"
+        },
+        {
+          "name": "featured",
+          "label": "Рекомендований",
+          "type": "boolean"
+        },
+        {
+          "name": "sellerId",
+          "label": "Продавець",
+          "type": "select",
+          "from": "sellers"
+        },
+        {
+          "name": "moderationStatus",
+          "label": "Перевірка",
+          "type": "select",
+          "options": [
+            {
+              "value": "pending",
+              "label": "На перевірці"
+            },
+            {
+              "value": "approved",
+              "label": "Схвалено"
+            },
+            {
+              "value": "rejected",
+              "label": "Відхилено"
+            }
+          ]
+        }
+      ]
+    },
+    "cars": {
+      "label": "Автомобілі",
+      "labelSingular": "Товар",
+      "group": "catalog",
+      "order": 9,
+      "description": "Товари в категорії «Автомобілі».",
+      "labelKey": "name",
+      "listFields": [
+        "images",
+        "name",
+        "price",
+        "inStock",
+        "featured"
+      ],
+      "searchFields": [
+        "name",
+        "description"
+      ],
+      "filters": [
+        {
+          "name": "inStock",
+          "label": "Наявність",
+          "type": "boolean"
+        },
+        {
+          "name": "featured",
+          "label": "Рекомендовані",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "name",
+          "label": "Назва",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "label": "Адреса сторінки",
+          "type": "text"
+        },
+        {
+          "name": "description",
+          "label": "Опис",
+          "type": "textarea"
+        },
+        {
+          "name": "price",
+          "label": "Ціна (грн)",
+          "type": "money",
+          "currency": "UAH",
+          "required": true
+        },
+        {
+          "name": "condition",
+          "label": "Стан",
+          "type": "select",
+          "options": [
+            {
+              "value": "new",
+              "label": "Новий"
+            },
+            {
+              "value": "used",
+              "label": "Вживаний"
+            }
+          ]
+        },
+        {
+          "name": "quantity",
+          "label": "Кількість",
+          "type": "number"
+        },
+        {
+          "name": "delivery",
+          "label": "Доставка",
+          "type": "text"
+        },
+        {
+          "name": "bargaining",
+          "label": "Торг",
+          "type": "boolean"
+        },
+        {
+          "name": "attr_brand",
+          "label": "Марка",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "Audi",
+              "label": "Audi"
+            },
+            {
+              "value": "BMW",
+              "label": "BMW"
+            },
+            {
+              "value": "Chevrolet",
+              "label": "Chevrolet"
+            },
+            {
+              "value": "Citroën",
+              "label": "Citroën"
+            },
+            {
+              "value": "Dacia",
+              "label": "Dacia"
+            },
+            {
+              "value": "Fiat",
+              "label": "Fiat"
+            },
+            {
+              "value": "Ford",
+              "label": "Ford"
+            },
+            {
+              "value": "Honda",
+              "label": "Honda"
+            },
+            {
+              "value": "Hyundai",
+              "label": "Hyundai"
+            },
+            {
+              "value": "Kia",
+              "label": "Kia"
+            },
+            {
+              "value": "Land Rover",
+              "label": "Land Rover"
+            },
+            {
+              "value": "Mazda",
+              "label": "Mazda"
+            },
+            {
+              "value": "Mercedes-Benz",
+              "label": "Mercedes-Benz"
+            },
+            {
+              "value": "Mitsubishi",
+              "label": "Mitsubishi"
+            },
+            {
+              "value": "Nissan",
+              "label": "Nissan"
+            },
+            {
+              "value": "Opel",
+              "label": "Opel"
+            },
+            {
+              "value": "Peugeot",
+              "label": "Peugeot"
+            },
+            {
+              "value": "Renault",
+              "label": "Renault"
+            },
+            {
+              "value": "Seat",
+              "label": "Seat"
+            },
+            {
+              "value": "Skoda",
+              "label": "Skoda"
+            },
+            {
+              "value": "Subaru",
+              "label": "Subaru"
+            },
+            {
+              "value": "Suzuki",
+              "label": "Suzuki"
+            },
+            {
+              "value": "Tesla",
+              "label": "Tesla"
+            },
+            {
+              "value": "Toyota",
+              "label": "Toyota"
+            },
+            {
+              "value": "Volkswagen",
+              "label": "Volkswagen"
+            },
+            {
+              "value": "Volvo",
+              "label": "Volvo"
+            },
+            {
+              "value": "Інша",
+              "label": "Інша"
+            }
+          ]
+        },
+        {
+          "name": "attr_model",
+          "label": "Модель",
+          "group": "Характеристики",
+          "type": "text"
+        },
+        {
+          "name": "attr_year",
+          "label": "Рік випуску",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "2026",
+              "label": "2026"
+            },
+            {
+              "value": "2025",
+              "label": "2025"
+            },
+            {
+              "value": "2024",
+              "label": "2024"
+            },
+            {
+              "value": "2023",
+              "label": "2023"
+            },
+            {
+              "value": "2022",
+              "label": "2022"
+            },
+            {
+              "value": "2021",
+              "label": "2021"
+            },
+            {
+              "value": "2020",
+              "label": "2020"
+            },
+            {
+              "value": "2019",
+              "label": "2019"
+            },
+            {
+              "value": "2018",
+              "label": "2018"
+            },
+            {
+              "value": "2017",
+              "label": "2017"
+            },
+            {
+              "value": "2016",
+              "label": "2016"
+            },
+            {
+              "value": "2015",
+              "label": "2015"
+            },
+            {
+              "value": "2014",
+              "label": "2014"
+            },
+            {
+              "value": "2013",
+              "label": "2013"
+            },
+            {
+              "value": "2012",
+              "label": "2012"
+            },
+            {
+              "value": "2011",
+              "label": "2011"
+            },
+            {
+              "value": "2010",
+              "label": "2010"
+            },
+            {
+              "value": "2009",
+              "label": "2009"
+            },
+            {
+              "value": "2008",
+              "label": "2008"
+            },
+            {
+              "value": "2007",
+              "label": "2007"
+            },
+            {
+              "value": "2006",
+              "label": "2006"
+            },
+            {
+              "value": "2005",
+              "label": "2005"
+            },
+            {
+              "value": "2004",
+              "label": "2004"
+            },
+            {
+              "value": "2003",
+              "label": "2003"
+            },
+            {
+              "value": "2002",
+              "label": "2002"
+            },
+            {
+              "value": "2001",
+              "label": "2001"
+            },
+            {
+              "value": "2000",
+              "label": "2000"
+            },
+            {
+              "value": "1999",
+              "label": "1999"
+            },
+            {
+              "value": "1998",
+              "label": "1998"
+            },
+            {
+              "value": "1997",
+              "label": "1997"
+            },
+            {
+              "value": "1996",
+              "label": "1996"
+            },
+            {
+              "value": "1995",
+              "label": "1995"
+            },
+            {
+              "value": "1994",
+              "label": "1994"
+            },
+            {
+              "value": "1993",
+              "label": "1993"
+            },
+            {
+              "value": "1992",
+              "label": "1992"
+            },
+            {
+              "value": "1991",
+              "label": "1991"
+            },
+            {
+              "value": "1990",
+              "label": "1990"
+            }
+          ]
+        },
+        {
+          "name": "attr_mileage",
+          "label": "Пробіг",
+          "group": "Характеристики",
+          "type": "number"
+        },
+        {
+          "name": "attr_fuel",
+          "label": "Паливо",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "Бензин",
+              "label": "Бензин"
+            },
+            {
+              "value": "Дизель",
+              "label": "Дизель"
+            },
+            {
+              "value": "Газ",
+              "label": "Газ"
+            },
+            {
+              "value": "Гібрид",
+              "label": "Гібрид"
+            },
+            {
+              "value": "Електро",
+              "label": "Електро"
+            }
+          ]
+        },
+        {
+          "name": "attr_transmission",
+          "label": "Коробка передач",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "Механіка",
+              "label": "Механіка"
+            },
+            {
+              "value": "Автомат",
+              "label": "Автомат"
+            },
+            {
+              "value": "Варіатор",
+              "label": "Варіатор"
+            },
+            {
+              "value": "Робот",
+              "label": "Робот"
+            }
+          ]
+        },
+        {
+          "name": "attr_bodyType",
+          "label": "Кузов",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "Седан",
+              "label": "Седан"
+            },
+            {
+              "value": "Хетчбек",
+              "label": "Хетчбек"
+            },
+            {
+              "value": "Універсал",
+              "label": "Універсал"
+            },
+            {
+              "value": "Кросовер",
+              "label": "Кросовер"
+            },
+            {
+              "value": "Позашляховик",
+              "label": "Позашляховик"
+            },
+            {
+              "value": "Купе",
+              "label": "Купе"
+            },
+            {
+              "value": "Мінівен",
+              "label": "Мінівен"
+            },
+            {
+              "value": "Пікап",
+              "label": "Пікап"
+            }
+          ]
+        },
+        {
+          "name": "attr_engineVolume",
+          "label": "Об’єм двигуна",
+          "group": "Характеристики",
+          "type": "text"
+        },
+        {
+          "name": "attr_drive",
+          "label": "Привід",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "Передній",
+              "label": "Передній"
+            },
+            {
+              "value": "Задній",
+              "label": "Задній"
+            },
+            {
+              "value": "Повний",
+              "label": "Повний"
+            }
+          ]
+        },
+        {
+          "name": "images",
+          "label": "Фото та відео",
+          "type": "files",
+          "accept": "image/*,video/*",
+          "max": 8
+        },
+        {
+          "name": "video",
+          "label": "Відео товару",
+          "type": "files",
+          "accept": "video/*",
+          "hint": "Короткий ролик про товар — MP4, MOV або WEBM. Покупець побачить його у галереї на сторінці товару, а картка в каталозі отримає позначку «Відео»."
+        },
+        {
+          "name": "inStock",
+          "label": "В наявності",
+          "type": "boolean"
+        },
+        {
+          "name": "featured",
+          "label": "Рекомендований",
+          "type": "boolean"
+        },
+        {
+          "name": "sellerId",
+          "label": "Продавець",
+          "type": "select",
+          "from": "sellers"
+        },
+        {
+          "name": "moderationStatus",
+          "label": "Перевірка",
+          "type": "select",
+          "options": [
+            {
+              "value": "pending",
+              "label": "На перевірці"
+            },
+            {
+              "value": "approved",
+              "label": "Схвалено"
+            },
+            {
+              "value": "rejected",
+              "label": "Відхилено"
+            }
+          ]
+        }
+      ]
+    },
+    "realestate": {
+      "label": "Нерухомість",
+      "labelSingular": "Товар",
+      "group": "catalog",
+      "order": 10,
+      "description": "Товари в категорії «Нерухомість».",
+      "labelKey": "name",
+      "listFields": [
+        "images",
+        "name",
+        "price",
+        "inStock",
+        "featured"
+      ],
+      "searchFields": [
+        "name",
+        "description"
+      ],
+      "filters": [
+        {
+          "name": "attr_dealType",
+          "label": "Тип угоди",
+          "type": "select",
+          "options": [
+            {
+              "value": "Продаж",
+              "label": "Продаж"
+            },
+            {
+              "value": "Оренда",
+              "label": "Оренда"
+            },
+            {
+              "value": "Купівля",
+              "label": "Купівля"
+            }
+          ]
+        },
+        {
+          "name": "inStock",
+          "label": "Наявність",
+          "type": "boolean"
+        },
+        {
+          "name": "featured",
+          "label": "Рекомендовані",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "name",
+          "label": "Назва",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "label": "Адреса сторінки",
+          "type": "text"
+        },
+        {
+          "name": "description",
+          "label": "Опис",
+          "type": "textarea"
+        },
+        {
+          "name": "price",
+          "label": "Ціна (грн)",
+          "type": "money",
+          "currency": "UAH",
+          "required": true
+        },
+        {
+          "name": "condition",
+          "label": "Стан",
+          "type": "select",
+          "options": [
+            {
+              "value": "new",
+              "label": "Новий"
+            },
+            {
+              "value": "used",
+              "label": "Вживаний"
+            }
+          ]
+        },
+        {
+          "name": "delivery",
+          "label": "Доставка",
+          "type": "text"
+        },
+        {
+          "name": "bargaining",
+          "label": "Торг",
+          "type": "boolean"
+        },
+        {
+          "name": "quantity",
+          "label": "Кількість, шт.",
+          "type": "number",
+          "group": "Основне"
+        },
+        {
+          "name": "attr_dealType",
+          "label": "Тип угоди",
+          "group": "Характеристики",
+          "type": "select",
+          "hint": "Підрозділ нерухомості: продаж, оренда або купівля. Покупець бачить його на картці товару та може відфільтрувати розділ за ним.",
+          "options": [
+            {
+              "value": "Продаж",
+              "label": "Продаж"
+            },
+            {
+              "value": "Оренда",
+              "label": "Оренда"
+            },
+            {
+              "value": "Купівля",
+              "label": "Купівля"
+            }
+          ]
+        },
+        {
+          "name": "attr_propertyType",
+          "label": "Тип нерухомості",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "Квартира",
+              "label": "Квартира"
+            },
+            {
+              "value": "Будинок",
+              "label": "Будинок"
+            },
+            {
+              "value": "Кімната",
+              "label": "Кімната"
+            },
+            {
+              "value": "Земельна ділянка",
+              "label": "Земельна ділянка"
+            },
+            {
+              "value": "Комерційна",
+              "label": "Комерційна"
+            },
+            {
+              "value": "Гараж",
+              "label": "Гараж"
+            }
+          ]
+        },
+        {
+          "name": "attr_rooms",
+          "label": "Кількість кімнат",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "1",
+              "label": "1"
+            },
+            {
+              "value": "2",
+              "label": "2"
+            },
+            {
+              "value": "3",
+              "label": "3"
+            },
+            {
+              "value": "4",
+              "label": "4"
+            },
+            {
+              "value": "5+",
+              "label": "5+"
+            }
+          ]
+        },
+        {
+          "name": "attr_area",
+          "label": "Площа",
+          "group": "Характеристики",
+          "type": "number"
+        },
+        {
+          "name": "attr_floor",
+          "label": "Поверх",
+          "group": "Характеристики",
+          "type": "text"
+        },
+        {
+          "name": "attr_floorsTotal",
+          "label": "Поверховість",
+          "group": "Характеристики",
+          "type": "number"
+        },
+        {
+          "name": "attr_repair",
+          "label": "Стан ремонту",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "Без ремонту",
+              "label": "Без ремонту"
+            },
+            {
+              "value": "Косметичний",
+              "label": "Косметичний"
+            },
+            {
+              "value": "Євроремонт",
+              "label": "Євроремонт"
+            },
+            {
+              "value": "Дизайнерський",
+              "label": "Дизайнерський"
+            }
+          ]
+        },
+        {
+          "name": "images",
+          "label": "Фото та відео",
+          "type": "files",
+          "accept": "image/*,video/*",
+          "max": 8
+        },
+        {
+          "name": "video",
+          "label": "Відео товару",
+          "type": "files",
+          "accept": "video/*",
+          "hint": "Короткий ролик про товар — MP4, MOV або WEBM. Покупець побачить його у галереї на сторінці товару, а картка в каталозі отримає позначку «Відео»."
+        },
+        {
+          "name": "inStock",
+          "label": "В наявності",
+          "type": "boolean"
+        },
+        {
+          "name": "featured",
+          "label": "Рекомендований",
+          "type": "boolean"
+        },
+        {
+          "name": "sellerId",
+          "label": "Продавець",
+          "type": "select",
+          "from": "sellers"
+        },
+        {
+          "name": "moderationStatus",
+          "label": "Перевірка",
+          "type": "select",
+          "options": [
+            {
+              "value": "pending",
+              "label": "На перевірці"
+            },
+            {
+              "value": "approved",
+              "label": "Схвалено"
+            },
+            {
+              "value": "rejected",
+              "label": "Відхилено"
+            }
+          ]
+        }
+      ]
+    },
+    "services": {
+      "label": "Послуги",
+      "labelSingular": "Послуга",
+      "group": "catalog",
+      "order": 11,
+      "description": "Послуги в категорії «Послуги».",
+      "labelKey": "name",
+      "listFields": [
+        "images",
+        "name",
+        "price",
+        "featured"
+      ],
+      "searchFields": [
+        "name",
+        "description"
+      ],
+      "filters": [
+        {
+          "name": "featured",
+          "label": "Рекомендовані",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "name",
+          "label": "Назва",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "label": "Адреса сторінки",
+          "type": "text"
+        },
+        {
+          "name": "description",
+          "label": "Опис",
+          "type": "textarea"
+        },
+        {
+          "name": "price",
+          "label": "Ціна (грн)",
+          "type": "money",
+          "currency": "UAH",
+          "required": true
+        },
+        {
+          "name": "delivery",
+          "label": "Як надається",
+          "type": "text"
+        },
+        {
+          "name": "bargaining",
+          "label": "Торг",
+          "type": "boolean"
+        },
+        {
+          "name": "condition",
+          "label": "Стан товару",
+          "type": "select",
+          "group": "Основне",
+          "options": [
+            {
+              "value": "new",
+              "label": "Новий"
+            },
+            {
+              "value": "used",
+              "label": "Вживаний"
+            },
+            {
+              "value": "refurbished",
+              "label": "Відновлений"
+            },
+            {
+              "value": "openbox",
+              "label": "Відкрита упаковка"
+            },
+            {
+              "value": "damaged",
+              "label": "З дефектом"
+            }
+          ]
+        },
+        {
+          "name": "quantity",
+          "label": "Кількість, шт.",
+          "type": "number",
+          "group": "Основне"
+        },
+        {
+          "name": "attr_serviceType",
+          "label": "Вид послуги",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "Ремонт",
+              "label": "Ремонт"
+            },
+            {
+              "value": "Будівництво",
+              "label": "Будівництво"
+            },
+            {
+              "value": "Прибирання",
+              "label": "Прибирання"
+            },
+            {
+              "value": "Навчання",
+              "label": "Навчання"
+            },
+            {
+              "value": "Краса та здоров’я",
+              "label": "Краса та здоров’я"
+            },
+            {
+              "value": "Перевезення",
+              "label": "Перевезення"
+            },
+            {
+              "value": "IT та дизайн",
+              "label": "IT та дизайн"
+            },
+            {
+              "value": "Інше",
+              "label": "Інше"
+            }
+          ]
+        },
+        {
+          "name": "attr_priceUnit",
+          "label": "Ціна вказана за",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "Годину",
+              "label": "Годину"
+            },
+            {
+              "value": "Послугу",
+              "label": "Послугу"
+            },
+            {
+              "value": "м²",
+              "label": "м²"
+            },
+            {
+              "value": "Проєкт",
+              "label": "Проєкт"
+            }
+          ]
+        },
+        {
+          "name": "attr_experience",
+          "label": "Досвід роботи",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "До 1 року",
+              "label": "До 1 року"
+            },
+            {
+              "value": "1–3 роки",
+              "label": "1–3 роки"
+            },
+            {
+              "value": "3–5 років",
+              "label": "3–5 років"
+            },
+            {
+              "value": "Понад 5 років",
+              "label": "Понад 5 років"
+            }
+          ]
+        },
+        {
+          "name": "attr_visitType",
+          "label": "Формат роботи",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "У клієнта",
+              "label": "У клієнта"
+            },
+            {
+              "value": "У майстерні",
+              "label": "У майстерні"
+            },
+            {
+              "value": "Онлайн",
+              "label": "Онлайн"
+            }
+          ]
+        },
+        {
+          "name": "images",
+          "label": "Фото та відео",
+          "type": "files",
+          "accept": "image/*,video/*",
+          "max": 8
+        },
+        {
+          "name": "video",
+          "label": "Відео товару",
+          "type": "files",
+          "accept": "video/*",
+          "hint": "Короткий ролик про товар — MP4, MOV або WEBM. Покупець побачить його у галереї на сторінці товару, а картка в каталозі отримає позначку «Відео»."
+        },
+        {
+          "name": "featured",
+          "label": "Рекомендований",
+          "type": "boolean"
+        },
+        {
+          "name": "sellerId",
+          "label": "Продавець",
+          "type": "select",
+          "from": "sellers"
+        },
+        {
+          "name": "moderationStatus",
+          "label": "Перевірка",
+          "type": "select",
+          "options": [
+            {
+              "value": "pending",
+              "label": "На перевірці"
+            },
+            {
+              "value": "approved",
+              "label": "Схвалено"
+            },
+            {
+              "value": "rejected",
+              "label": "Відхилено"
+            }
+          ]
+        }
+      ]
+    },
+    "kids": {
+      "label": "Дитяче",
+      "labelSingular": "Товар",
+      "group": "catalog",
+      "order": 12,
+      "description": "Товари в категорії «Дитяче».",
+      "labelKey": "name",
+      "listFields": [
+        "images",
+        "name",
+        "price",
+        "inStock",
+        "featured"
+      ],
+      "searchFields": [
+        "name",
+        "description"
+      ],
+      "filters": [
+        {
+          "name": "inStock",
+          "label": "Наявність",
+          "type": "boolean"
+        },
+        {
+          "name": "featured",
+          "label": "Рекомендовані",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "name",
+          "label": "Назва",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "label": "Адреса сторінки",
+          "type": "text"
+        },
+        {
+          "name": "description",
+          "label": "Опис",
+          "type": "textarea"
+        },
+        {
+          "name": "price",
+          "label": "Ціна (грн)",
+          "type": "money",
+          "currency": "UAH",
+          "required": true
+        },
+        {
+          "name": "condition",
+          "label": "Стан",
+          "type": "select",
+          "options": [
+            {
+              "value": "new",
+              "label": "Новий"
+            },
+            {
+              "value": "used",
+              "label": "Вживаний"
+            }
+          ]
+        },
+        {
+          "name": "quantity",
+          "label": "Кількість",
+          "type": "number"
+        },
+        {
+          "name": "delivery",
+          "label": "Доставка",
+          "type": "text"
+        },
+        {
+          "name": "bargaining",
+          "label": "Торг",
+          "type": "boolean"
+        },
+        {
+          "name": "attr_ageGroup",
+          "label": "Вік дитини",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "0–1 рік",
+              "label": "0–1 рік"
+            },
+            {
+              "value": "1–3 роки",
+              "label": "1–3 роки"
+            },
+            {
+              "value": "3–6 років",
+              "label": "3–6 років"
+            },
+            {
+              "value": "6–10 років",
+              "label": "6–10 років"
+            },
+            {
+              "value": "10+ років",
+              "label": "10+ років"
+            }
+          ]
+        },
+        {
+          "name": "attr_gender",
+          "label": "Для кого",
+          "group": "Характеристики",
+          "type": "select",
+          "options": [
+            {
+              "value": "Дівчинка",
+              "label": "Дівчинка"
+            },
+            {
+              "value": "Хлопчик",
+              "label": "Хлопчик"
+            },
+            {
+              "value": "Унісекс",
+              "label": "Унісекс"
+            }
+          ]
+        },
+        {
+          "name": "attr_size",
+          "label": "Розмір / зріст",
+          "group": "Характеристики",
+          "type": "text"
+        },
+        {
+          "name": "attr_brand",
+          "label": "Бренд",
+          "group": "Характеристики",
+          "type": "text"
+        },
+        {
+          "name": "images",
+          "label": "Фото та відео",
+          "type": "files",
+          "accept": "image/*,video/*",
+          "max": 8
+        },
+        {
+          "name": "video",
+          "label": "Відео товару",
+          "type": "files",
+          "accept": "video/*",
+          "hint": "Короткий ролик про товар — MP4, MOV або WEBM. Покупець побачить його у галереї на сторінці товару, а картка в каталозі отримає позначку «Відео»."
+        },
+        {
+          "name": "inStock",
+          "label": "В наявності",
+          "type": "boolean"
+        },
+        {
+          "name": "featured",
+          "label": "Рекомендований",
+          "type": "boolean"
+        },
+        {
+          "name": "sellerId",
+          "label": "Продавець",
+          "type": "select",
+          "from": "sellers"
+        },
+        {
+          "name": "moderationStatus",
+          "label": "Перевірка",
+          "type": "select",
+          "options": [
+            {
+              "value": "pending",
+              "label": "На перевірці"
+            },
+            {
+              "value": "approved",
+              "label": "Схвалено"
+            },
+            {
+              "value": "rejected",
+              "label": "Відхилено"
+            }
+          ]
+        }
+      ]
+    },
+    "other": {
+      "label": "Інше",
+      "labelSingular": "Товар",
+      "group": "catalog",
+      "order": 13,
+      "description": "Товари в категорії «Інше».",
+      "labelKey": "name",
+      "listFields": [
+        "images",
+        "name",
+        "price",
+        "inStock",
+        "featured"
+      ],
+      "searchFields": [
+        "name",
+        "description"
+      ],
+      "filters": [
+        {
+          "name": "inStock",
+          "label": "Наявність",
+          "type": "boolean"
+        },
+        {
+          "name": "featured",
+          "label": "Рекомендовані",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "name",
+          "label": "Назва",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "label": "Адреса сторінки",
+          "type": "text"
+        },
+        {
+          "name": "description",
+          "label": "Опис",
+          "type": "textarea"
+        },
+        {
+          "name": "price",
+          "label": "Ціна (грн)",
+          "type": "money",
+          "currency": "UAH",
+          "required": true
+        },
+        {
+          "name": "condition",
+          "label": "Стан",
+          "type": "select",
+          "options": [
+            {
+              "value": "new",
+              "label": "Новий"
+            },
+            {
+              "value": "used",
+              "label": "Вживаний"
+            }
+          ]
+        },
+        {
+          "name": "quantity",
+          "label": "Кількість",
+          "type": "number"
+        },
+        {
+          "name": "delivery",
+          "label": "Доставка",
+          "type": "text"
+        },
+        {
+          "name": "bargaining",
+          "label": "Торг",
+          "type": "boolean"
+        },
+        {
+          "name": "attr_brand",
+          "label": "Бренд / виробник",
+          "group": "Характеристики",
+          "type": "text"
+        },
+        {
+          "name": "attr_size",
+          "label": "Розмір",
+          "group": "Характеристики",
+          "type": "text"
+        },
+        {
+          "name": "attr_color",
+          "label": "Колір",
+          "group": "Характеристики",
+          "type": "text"
+        },
+        {
+          "name": "images",
+          "label": "Фото та відео",
+          "type": "files",
+          "accept": "image/*,video/*",
+          "max": 8
+        },
+        {
+          "name": "video",
+          "label": "Відео товару",
+          "type": "files",
+          "accept": "video/*",
+          "hint": "Короткий ролик про товар — MP4, MOV або WEBM. Покупець побачить його у галереї на сторінці товару, а картка в каталозі отримає позначку «Відео»."
+        },
+        {
+          "name": "inStock",
+          "label": "В наявності",
+          "type": "boolean"
+        },
+        {
+          "name": "featured",
+          "label": "Рекомендований",
+          "type": "boolean"
+        },
+        {
+          "name": "sellerId",
+          "label": "Продавець",
+          "type": "select",
+          "from": "sellers"
+        },
+        {
+          "name": "moderationStatus",
+          "label": "Перевірка",
+          "type": "select",
+          "options": [
+            {
+              "value": "pending",
+              "label": "На перевірці"
+            },
+            {
+              "value": "approved",
+              "label": "Схвалено"
+            },
+            {
+              "value": "rejected",
+              "label": "Відхилено"
+            }
+          ]
+        }
+      ]
+    },
+    "jobs": {
+      "label": "Робота та вакансії",
+      "labelSingular": "Вакансія",
+      "group": "catalog",
+      "order": 14,
+      "description": "Вакансії, які бачать відвідувачі на сторінці «Робота». Тут ви додаєте, редагуєте та знімаєте вакансії з публікації.",
+      "labelKey": "title",
+      "listFields": [
+        "title",
+        "company",
+        "city",
+        "salaryFrom",
+        "employmentType",
+        "moderationStatus"
+      ],
+      "searchFields": [
+        "title",
+        "company",
+        "city",
+        "description"
+      ],
+      "filters": [
+        {
+          "name": "moderationStatus",
+          "label": "Публікація",
+          "type": "select",
+          "options": [
+            {
+              "value": "pending",
+              "label": "На перевірці"
+            },
+            {
+              "value": "approved",
+              "label": "Опубліковано"
+            },
+            {
+              "value": "rejected",
+              "label": "Відхилено"
+            }
+          ]
+        },
+        {
+          "name": "employmentType",
+          "label": "Тип зайнятості",
+          "type": "select",
+          "options": [
+            {
+              "value": "full-time",
+              "label": "Повна зайнятість"
+            },
+            {
+              "value": "part-time",
+              "label": "Неповна зайнятість"
+            },
+            {
+              "value": "contract",
+              "label": "За договором"
+            },
+            {
+              "value": "remote",
+              "label": "Віддалено"
+            },
+            {
+              "value": "internship",
+              "label": "Стажування"
+            }
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Вакансія з’являється на сторінці «Робота» лише зі статусом «Опубліковано». Відгуки кандидатів збираються в розділі «Відгуки на вакансії». Зарплату заповнюйте у гривнях: «від» і «до» — покупець побачить діапазон, лише «від» — «від 25 000 ₴»."
+        },
+        {
+          "name": "title",
+          "label": "Посада",
+          "type": "text",
+          "required": true,
+          "hint": "Наприклад: «Комірник на склад електроніки»."
+        },
+        {
+          "name": "slug",
+          "label": "Адреса сторінки",
+          "type": "text",
+          "hint": "Латиницею, без пробілів: komirnyk-sklad. Використовується в посиланні /jobs/komirnyk-sklad."
+        },
+        {
+          "name": "company",
+          "label": "Компанія",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "category",
+          "label": "Напрям",
+          "type": "text",
+          "hint": "Логістика, Продажі, Маркетинг, Сервіс…"
+        },
+        {
+          "name": "employmentType",
+          "label": "Тип зайнятості",
+          "type": "select",
+          "options": [
+            {
+              "value": "full-time",
+              "label": "Повна зайнятість"
+            },
+            {
+              "value": "part-time",
+              "label": "Неповна зайнятість"
+            },
+            {
+              "value": "contract",
+              "label": "За договором"
+            },
+            {
+              "value": "remote",
+              "label": "Віддалено"
+            },
+            {
+              "value": "internship",
+              "label": "Стажування"
+            }
+          ]
+        },
+        {
+          "name": "salaryFrom",
+          "label": "Зарплата від (грн)",
+          "type": "money",
+          "currency": "UAH"
+        },
+        {
+          "name": "salaryTo",
+          "label": "Зарплата до (грн)",
+          "type": "money",
+          "currency": "UAH",
+          "hint": "Порожньо — на сайті буде «від … ₴»."
+        },
+        {
+          "name": "salaryPeriod",
+          "label": "За що платимо",
+          "type": "select",
+          "options": [
+            {
+              "value": "month",
+              "label": "За місяць"
+            },
+            {
+              "value": "hour",
+              "label": "За годину"
+            },
+            {
+              "value": "shift",
+              "label": "За зміну"
+            },
+            {
+              "value": "project",
+              "label": "За проєкт"
+            }
+          ]
+        },
+        {
+          "name": "region",
+          "label": "Регіон",
+          "type": "text",
+          "hint": "Київська, Львівська, Одеська…"
+        },
+        {
+          "name": "city",
+          "label": "Місто",
+          "type": "text"
+        },
+        {
+          "name": "remote",
+          "label": "Віддалена робота",
+          "type": "boolean",
+          "onLabel": "Можна віддалено",
+          "offLabel": "Тільки в офісі"
+        },
+        {
+          "name": "description",
+          "label": "Опис вакансії",
+          "type": "textarea"
+        },
+        {
+          "name": "responsibilities",
+          "label": "Що робити",
+          "type": "list",
+          "placeholder": "Приймання поставок за накладними"
+        },
+        {
+          "name": "requirements",
+          "label": "Вимоги",
+          "type": "list",
+          "placeholder": "Досвід від 1 року"
+        },
+        {
+          "name": "conditions",
+          "label": "Умови",
+          "type": "list",
+          "placeholder": "Офіційне працевлаштування"
+        },
+        {
+          "name": "contactName",
+          "label": "Контактна особа",
+          "type": "text",
+          "hint": "Хто відповідає кандидатам: «Олена, HR»."
+        },
+        {
+          "name": "featured",
+          "label": "Термінова вакансія",
+          "type": "boolean",
+          "onLabel": "Показувати першою",
+          "offLabel": "Звичайна"
+        },
+        {
+          "name": "moderationStatus",
+          "label": "Публікація",
+          "type": "select",
+          "options": [
+            {
+              "value": "pending",
+              "label": "На перевірці"
+            },
+            {
+              "value": "approved",
+              "label": "Опубліковано"
+            },
+            {
+              "value": "rejected",
+              "label": "Відхилено"
+            }
+          ],
+          "hint": "Поки статус не «Опубліковано», вакансію не видно на сайті."
+        },
+        {
+          "name": "publishedAt",
+          "label": "Дата публікації",
+          "type": "date"
+        }
+      ]
+    },
+    "categories": {
+      "label": "Категорії",
+      "labelSingular": "Категорія",
+      "group": "catalog",
+      "order": 1,
+      "description": "Плитки категорій на головній сторінці: «Бокси», «Палети», «Електроніка», «Одяг», «Взуття», «Меблі», «Автомобілі», «Нерухомість», «Послуги», «Дитяче», «Інше».",
+      "labelKey": "name",
+      "listFields": [
+        "imageUrl",
+        "name",
+        "slug",
+        "description"
+      ],
+      "searchFields": [
+        "name",
+        "slug",
+        "description"
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Категорія — це велика плитка з фото на головній сторінці. Адреса категорії (slug) має збігатися з адресою в каталозі: boxes, pallets, electronics, clothing, shoes, furniture, cars, realestate, services, kids, other — інакше фільтр не спрацює."
+        },
+        {
+          "name": "name",
+          "label": "Назва категорії",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "label": "Адреса категорії",
+          "type": "text",
+          "hint": "boxes, pallets, electronics, clothing, shoes, furniture, cars, realestate, services, kids, other — саме ці значення розуміє каталог."
+        },
+        {
+          "name": "description",
+          "label": "Короткий опис",
+          "type": "textarea"
+        },
+        {
+          "name": "imageUrl",
+          "label": "Фото категорії",
+          "type": "image",
+          "hint": "Вертикальне фото, найкраще 3:4."
+        }
+      ]
+    },
+    "carts": {
+      "label": "Замовлення",
+      "labelSingular": "Замовлення",
+      "group": "sales",
+      "order": 1,
+      "description": "Кожне замовлення з кошика: покупець, склад, сума та статус обробки.",
+      "labelKey": [
+        "userName",
+        "createdAt"
+      ],
+      "listFields": [
+        "userName",
+        "total",
+        "status",
+        "createdAt"
+      ],
+      "searchFields": [
+        "userName",
+        "userEmail",
+        "phone",
+        "city",
+        "itemsSummary"
+      ],
+      "filters": [
+        {
+          "name": "status",
+          "label": "Статус",
+          "type": "select",
+          "options": [
+            {
+              "value": "new",
+              "label": "Нове"
+            },
+            {
+              "value": "awaiting_payment",
+              "label": "Очікує підтвердження оплати"
+            },
+            {
+              "value": "confirmed",
+              "label": "Підтверджене"
+            },
+            {
+              "value": "shipped",
+              "label": "Відправлене"
+            },
+            {
+              "value": "done",
+              "label": "Виконане"
+            },
+            {
+              "value": "cancelled",
+              "label": "Скасоване"
+            }
+          ]
+        }
+      ],
+      "statusField": "status",
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Замовлення створює сам покупець на сайті. Після підтвердження він переходить на сторінку оплати: переказує суму на картку й натискає «Я оплатив(ла)» — тоді замовлення отримує статус «Очікує підтвердження оплати». Перевірте надходження в банку та переведіть статус далі: «Підтверджене» → «Відправлене» → «Виконане». Скасоване замовлення залишається в списку для історії."
+        },
+        {
+          "name": "userName",
+          "label": "Покупець",
+          "type": "text"
+        },
+        {
+          "name": "phone",
+          "label": "Телефон",
+          "type": "text"
+        },
+        {
+          "name": "userEmail",
+          "label": "Електронна пошта",
+          "type": "text"
+        },
+        {
+          "name": "userLogin",
+          "label": "Логін акаунта",
+          "type": "text"
+        },
+        {
+          "name": "deliveryLabel",
+          "label": "Спосіб доставки",
+          "type": "text"
+        },
+        {
+          "name": "city",
+          "label": "Місто",
+          "type": "text"
+        },
+        {
+          "name": "branch",
+          "label": "Відділення або адреса",
+          "type": "text"
+        },
+        {
+          "name": "paymentLabel",
+          "label": "Спосіб оплати",
+          "type": "text"
+        },
+        {
+          "name": "companyName",
+          "label": "Компанія або ФОП",
+          "type": "text"
+        },
+        {
+          "name": "taxId",
+          "label": "Код ЄДРПОУ",
+          "type": "text"
+        },
+        {
+          "name": "deliveryPrice",
+          "label": "Вартість доставки (грн)",
+          "type": "money",
+          "currency": "UAH"
+        },
+        {
+          "name": "itemsSummary",
+          "label": "Склад замовлення",
+          "type": "textarea",
+          "hint": "Що саме й у якій кількості замовив покупець."
+        },
+        {
+          "name": "total",
+          "label": "Сума (грн)",
+          "type": "money",
+          "currency": "UAH"
+        },
+        {
+          "name": "comment",
+          "label": "Коментар покупця",
+          "type": "textarea"
+        },
+        {
+          "name": "status",
+          "label": "Статус замовлення",
+          "type": "select",
+          "required": true,
+          "options": [
+            {
+              "value": "new",
+              "label": "Нове"
+            },
+            {
+              "value": "awaiting_payment",
+              "label": "Очікує підтвердження оплати"
+            },
+            {
+              "value": "confirmed",
+              "label": "Підтверджене"
+            },
+            {
+              "value": "shipped",
+              "label": "Відправлене"
+            },
+            {
+              "value": "done",
+              "label": "Виконане"
+            },
+            {
+              "value": "cancelled",
+              "label": "Скасоване"
+            }
+          ]
+        },
+        {
+          "name": "paidRequestedAt",
+          "label": "Покупець підтвердив оплату",
+          "type": "readonly",
+          "hint": "Коли покупець натиснув «Я оплатив(ла)» на сторінці оплати."
+        },
+        {
+          "name": "createdAt",
+          "label": "Дата замовлення",
+          "type": "readonly"
+        }
+      ]
+    },
+    "paymentClaims": {
+      "label": "Підтвердження оплат",
+      "labelSingular": "Підтвердження оплати",
+      "group": "sales",
+      "order": 2,
+      "description": "Покупці, які натиснули «Я оплатив(ла)» на сторінці оплати. Звірте переказ у банку та переведіть замовлення в потрібний статус.",
+      "labelKey": "orderNumber",
+      "listFields": [
+        "orderNumber",
+        "amount",
+        "customerName",
+        "createdAt",
+        "status"
+      ],
+      "searchFields": [
+        "orderNumber",
+        "customerName",
+        "phone",
+        "email"
+      ],
+      "filters": [
+        {
+          "name": "status",
+          "label": "Стан",
+          "type": "select",
+          "options": [
+            {
+              "value": "awaiting",
+              "label": "Чекає перевірки"
+            },
+            {
+              "value": "confirmed",
+              "label": "Оплату підтверджено"
+            },
+            {
+              "value": "rejected",
+              "label": "Оплату не знайдено"
+            }
+          ]
+        }
+      ],
+      "statusField": "status",
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Покупець оформлює замовлення, переказує суму на картку та натискає «Я оплатив(ла)» — тут з’являється його підтвердження. Перевірте надходження в застосунку банку, знайдіть замовлення в розділі «Замовлення» за номером і переведіть його в статус «Підтверджене». Потім поставте тут «Оплату підтверджено», щоб не перевіряти вдруге."
+        },
+        {
+          "name": "orderNumber",
+          "label": "Номер замовлення",
+          "type": "text"
+        },
+        {
+          "name": "amount",
+          "label": "Сума (грн)",
+          "type": "money",
+          "currency": "UAH"
+        },
+        {
+          "name": "customerName",
+          "label": "Покупець",
+          "type": "text"
+        },
+        {
+          "name": "phone",
+          "label": "Телефон",
+          "type": "text"
+        },
+        {
+          "name": "email",
+          "label": "Електронна пошта",
+          "type": "text"
+        },
+        {
+          "name": "itemsSummary",
+          "label": "Склад замовлення",
+          "type": "textarea"
+        },
+        {
+          "name": "status",
+          "label": "Стан перевірки",
+          "type": "select",
+          "required": true,
+          "options": [
+            {
+              "value": "awaiting",
+              "label": "Чекає перевірки"
+            },
+            {
+              "value": "confirmed",
+              "label": "Оплату підтверджено"
+            },
+            {
+              "value": "rejected",
+              "label": "Оплату не знайдено"
+            }
+          ]
+        },
+        {
+          "name": "createdAt",
+          "label": "Коли покупець підтвердив",
+          "type": "readonly"
+        }
+      ]
+    },
+    "users": {
+      "label": "Покупці",
+      "labelSingular": "Покупець",
+      "group": "users",
+      "order": 1,
+      "description": "Акаунти відвідувачів: контакти, рейтинг, блокування та роль.",
+      "labelKey": "name",
+      "listFields": [
+        "name",
+        "email",
+        "role",
+        "blocked",
+        "createdAt"
+      ],
+      "searchFields": [
+        "name",
+        "email",
+        "login",
+        "phone",
+        "device"
+      ],
+      "filters": [
+        {
+          "name": "blocked",
+          "label": "Заблоковані",
+          "type": "boolean"
+        },
+        {
+          "name": "role",
+          "label": "Адміністратори",
+          "type": "select",
+          "options": [
+            {
+              "value": "admin",
+              "label": "Адміністратор"
+            },
+            {
+              "value": "seller",
+              "label": "Продавець"
+            },
+            {
+              "value": "user",
+              "label": "Покупець"
+            }
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Акаунт створює сам відвідувач на сторінці реєстрації. Тут ви можете виправити ім’я, логін, телефон і пошту, поставити позначку або заблокувати покупця — заблокований не зможе увійти на сайт. Пароль покупець змінює сам у своєму кабінеті."
+        },
+        {
+          "name": "name",
+          "label": "Ім’я",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "login",
+          "label": "Логін",
+          "type": "text",
+          "hint": "Латиницею, 3–32 символи. Покупець може входити і поштою, і логіном."
+        },
+        {
+          "name": "email",
+          "label": "Електронна пошта",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "phone",
+          "label": "Телефон",
+          "type": "text"
+        },
+        {
+          "name": "rating",
+          "label": "Позначка (0–5 зірок)",
+          "type": "rating",
+          "hint": "Внутрішня позначка для вас — покупці її не бачать."
+        },
+        {
+          "name": "blocked",
+          "label": "Заблокований",
+          "type": "boolean",
+          "onLabel": "Заблокований",
+          "offLabel": "Активний"
+        },
+        {
+          "name": "role",
+          "label": "Роль",
+          "type": "select",
+          "options": [
+            {
+              "value": "user",
+              "label": "Покупець"
+            },
+            {
+              "value": "admin",
+              "label": "Адміністратор"
+            }
+          ]
+        },
+        {
+          "name": "createdAt",
+          "label": "Дата реєстрації",
+          "type": "readonly"
+        },
+        {
+          "name": "lastLoginAt",
+          "label": "Останній вхід",
+          "type": "readonly"
+        },
+        {
+          "name": "device",
+          "label": "Пристрій і браузер",
+          "type": "readonly"
+        },
+        {
+          "name": "lastIp",
+          "label": "Адреса, з якої заходив",
+          "type": "readonly"
+        }
+      ]
+    },
+    "checkoutSettings": {
+      "label": "Сторінка оформлення",
+      "labelSingular": "Покладна",
+      "group": "settings",
+      "order": 1,
+      "singleton": true,
+      "detail": "checkout",
+      "description": "Усе, що покупець бачить на сторінці оформлення замовлення: заголовок, підписи полів, способи доставки та оплати, кнопка підтвердження і повідомлення після замовлення.",
+      "labelKey": "title",
+      "listFields": [
+        "title",
+        "submitLabel"
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Це сторінка, яку покупець бачить після натискання «Купити». Тут ви змінюєте будь-який напис на ній: заголовок, підписи полів, текст кнопки та повідомлення подяки. Зміни з’являються на сайті одразу після збереження. Самі способи доставки та оплати редагуються в сусідніх розділах «Способи доставки» і «Способи оплати»."
+        },
+        {
+          "name": "badge",
+          "label": "Напис над заголовком",
+          "type": "text",
+          "group": "Заголовок і вступ"
+        },
+        {
+          "name": "title",
+          "label": "Заголовок сторінки",
+          "type": "text",
+          "required": true,
+          "group": "Заголовок і вступ"
+        },
+        {
+          "name": "intro",
+          "label": "Вступ під заголовком",
+          "type": "textarea",
+          "hint": "1–2 речення: що робити покупцю на цій сторінці.",
+          "group": "Заголовок і вступ"
+        },
+        {
+          "name": "nameLabel",
+          "label": "Поле «Ім’я» — підпис",
+          "type": "text",
+          "group": "Поля форми"
+        },
+        {
+          "name": "namePlaceholder",
+          "label": "Поле «Ім’я» — підказка",
+          "type": "text",
+          "group": "Поля форми"
+        },
+        {
+          "name": "phoneLabel",
+          "label": "Поле «Телефон» — підпис",
+          "type": "text",
+          "group": "Поля форми"
+        },
+        {
+          "name": "phonePlaceholder",
+          "label": "Поле «Телефон» — підказка",
+          "type": "text",
+          "group": "Поля форми"
+        },
+        {
+          "name": "phoneHint",
+          "label": "Поле «Телефон» — пояснення",
+          "type": "text",
+          "group": "Поля форми"
+        },
+        {
+          "name": "emailLabel",
+          "label": "Поле «Пошта» — підпис",
+          "type": "text",
+          "group": "Поля форми"
+        },
+        {
+          "name": "emailPlaceholder",
+          "label": "Поле «Пошта» — підказка",
+          "type": "text",
+          "group": "Поля форми"
+        },
+        {
+          "name": "emailHint",
+          "label": "Поле «Пошта» — пояснення",
+          "type": "text",
+          "group": "Поля форми"
+        },
+        {
+          "name": "cityLabel",
+          "label": "Поле «Місто» — підпис",
+          "type": "text",
+          "group": "Поля форми"
+        },
+        {
+          "name": "cityPlaceholder",
+          "label": "Поле «Місто» — підказка",
+          "type": "text",
+          "group": "Поля форми"
+        },
+        {
+          "name": "commentLabel",
+          "label": "Поле «Коментар» — підпис",
+          "type": "text",
+          "group": "Поля форми"
+        },
+        {
+          "name": "commentPlaceholder",
+          "label": "Поле «Коментар» — підказка",
+          "type": "text",
+          "group": "Поля форми"
+        },
+        {
+          "name": "companyLabel",
+          "label": "Поле «Компанія» — підпис",
+          "type": "text",
+          "hint": "Показується, коли покупець обирає безготівкову оплату.",
+          "group": "Поля форми"
+        },
+        {
+          "name": "companyPlaceholder",
+          "label": "Поле «Компанія» — підказка",
+          "type": "text",
+          "group": "Поля форми"
+        },
+        {
+          "name": "taxIdLabel",
+          "label": "Поле «Код ЄДРПОУ» — підпис",
+          "type": "text",
+          "group": "Поля форми"
+        },
+        {
+          "name": "taxIdPlaceholder",
+          "label": "Поле «Код ЄДРПОУ» — підказка",
+          "type": "text",
+          "group": "Поля форми"
+        },
+        {
+          "name": "pickupTitle",
+          "label": "Заголовок самовивозу",
+          "type": "text",
+          "group": "Самовивіз"
+        },
+        {
+          "name": "pickupAddress",
+          "label": "Адреса складу",
+          "type": "text",
+          "group": "Самовивіз"
+        },
+        {
+          "name": "pickupHours",
+          "label": "Години роботи",
+          "type": "text",
+          "group": "Самовивіз"
+        },
+        {
+          "name": "pickupNote",
+          "label": "Примітка про самовивіз",
+          "type": "textarea",
+          "hint": "Показується покупцю, коли він обрав самовивіз.",
+          "group": "Самовивіз"
+        },
+        {
+          "name": "submitLabel",
+          "label": "Напис на зеленій кнопці",
+          "type": "text",
+          "required": true,
+          "group": "Кнопка та підтвердження"
+        },
+        {
+          "name": "sendingLabel",
+          "label": "Напис, поки замовлення надсилається",
+          "type": "text",
+          "group": "Кнопка та підтвердження"
+        },
+        {
+          "name": "errorSend",
+          "label": "Помилка надсилання",
+          "type": "textarea",
+          "hint": "Що покупець побачить, якщо замовлення не вдалося надіслати.",
+          "group": "Кнопка та підтвердження"
+        },
+        {
+          "name": "trust1",
+          "label": "Перевага 1",
+          "type": "text",
+          "group": "Кнопка та підтвердження"
+        },
+        {
+          "name": "trust2",
+          "label": "Перевага 2",
+          "type": "text",
+          "group": "Кнопка та підтвердження"
+        },
+        {
+          "name": "trust3",
+          "label": "Перевага 3",
+          "type": "text",
+          "group": "Кнопка та підтвердження"
+        },
+        {
+          "name": "legal",
+          "label": "Дрібний текст під кнопкою",
+          "type": "textarea",
+          "group": "Кнопка та підтвердження"
+        },
+        {
+          "name": "emptyTitle",
+          "label": "Заголовок порожньої покладної",
+          "type": "text",
+          "group": "Порожній кошик"
+        },
+        {
+          "name": "emptyText",
+          "label": "Текст порожньої покладної",
+          "type": "textarea",
+          "group": "Порожній кошик"
+        },
+        {
+          "name": "emptyButton",
+          "label": "Кнопка порожньої покладної",
+          "type": "text",
+          "group": "Порожній кошик"
+        }
+      ]
+    },
+    "deliveryMethods": {
+      "label": "Способи доставки",
+      "labelSingular": "Спосіб доставки",
+      "group": "settings",
+      "order": 2,
+      "description": "Варіанти доставки на сторінці оформлення: назва, опис, ціна та умова безкоштовної доставки.",
+      "labelKey": "name",
+      "listFields": [
+        "name",
+        "price",
+        "freeFrom",
+        "enabled",
+        "order"
+      ],
+      "searchFields": [
+        "name",
+        "description"
+      ],
+      "filters": [
+        {
+          "name": "enabled",
+          "label": "Увімкнені",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Кожен запис — один варіант доставки, який покупець бачить на сторінці оформлення. Вимкніть «Показувати на сайті», щоб тимчасово прибрати варіант, не видаляючи його. «Безкоштовно від» — сума замовлення, від якої доставка стає безкоштовною; поставте 0, якщо доставка завжди платна. Порядок задає, який варіант стоїть першим."
+        },
+        {
+          "name": "name",
+          "label": "Назва способу",
+          "type": "text",
+          "required": true,
+          "group": "Основне"
+        },
+        {
+          "name": "description",
+          "label": "Опис",
+          "type": "textarea",
+          "hint": "Один рядок під назвою — що саме отримає покупець.",
+          "group": "Основне"
+        },
+        {
+          "name": "price",
+          "label": "Вартість доставки (грн)",
+          "type": "money",
+          "currency": "UAH",
+          "group": "Основне"
+        },
+        {
+          "name": "freeFrom",
+          "label": "Безкоштовно від (грн)",
+          "type": "money",
+          "currency": "UAH",
+          "hint": "0 — доставка завжди платна.",
+          "group": "Основне"
+        },
+        {
+          "name": "needsCity",
+          "label": "Питати місто",
+          "type": "boolean",
+          "onLabel": "Питаємо місто",
+          "offLabel": "Місто не потрібне",
+          "group": "Поля адреси"
+        },
+        {
+          "name": "needsBranch",
+          "label": "Питати відділення або адресу",
+          "type": "boolean",
+          "onLabel": "Питаємо відділення",
+          "offLabel": "Не питаємо",
+          "group": "Поля адреси"
+        },
+        {
+          "name": "branchLabel",
+          "label": "Підпис поля відділення",
+          "type": "text",
+          "hint": "Наприклад: «Відділення або поштомат» чи «Адреса доставки».",
+          "group": "Поля адреси"
+        },
+        {
+          "name": "branchPlaceholder",
+          "label": "Підказка в полі відділення",
+          "type": "text",
+          "group": "Поля адреси"
+        },
+        {
+          "name": "enabled",
+          "label": "Показувати на сайті",
+          "type": "boolean",
+          "onLabel": "Показується",
+          "offLabel": "Вимкнений",
+          "group": "Публікація"
+        },
+        {
+          "name": "order",
+          "label": "Порядок",
+          "type": "number",
+          "hint": "Менше число — вище у списку.",
+          "group": "Публікація"
+        }
+      ]
+    },
+    "paymentMethods": {
+      "label": "Способи оплати",
+      "labelSingular": "Спосіб оплати",
+      "group": "settings",
+      "order": 3,
+      "description": "Варіанти оплати на сторінці оформлення: назва, опис і коли показувати поля для ФОП.",
+      "labelKey": "name",
+      "listFields": [
+        "name",
+        "requiresInvoice",
+        "enabled",
+        "order"
+      ],
+      "searchFields": [
+        "name",
+        "description"
+      ],
+      "filters": [
+        {
+          "name": "enabled",
+          "label": "Увімкнені",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Кожен запис — один спосіб оплати на сторінці оформлення. Увімкніть «Питати дані ФОП», якщо для цього способу потрібні назва компанії та код ЄДРПОУ — тоді покупець побачить ці поля. Вимкніть «Показувати на сайті», щоб прибрати спосіб зі сторінки."
+        },
+        {
+          "name": "name",
+          "label": "Назва способу",
+          "type": "text",
+          "required": true,
+          "group": "Основне"
+        },
+        {
+          "name": "description",
+          "label": "Опис",
+          "type": "textarea",
+          "hint": "Один рядок під назвою — як саме відбувається оплата.",
+          "group": "Основне"
+        },
+        {
+          "name": "requiresInvoice",
+          "label": "Питати дані ФОП",
+          "type": "boolean",
+          "onLabel": "Питаємо компанію та ЄДРПОУ",
+          "offLabel": "Не питаємо",
+          "group": "Основне"
+        },
+        {
+          "name": "enabled",
+          "label": "Показувати на сайті",
+          "type": "boolean",
+          "onLabel": "Показується",
+          "offLabel": "Вимкнений",
+          "group": "Публікація"
+        },
+        {
+          "name": "order",
+          "label": "Порядок",
+          "type": "number",
+          "hint": "Менше число — вище у списку.",
+          "group": "Публікація"
+        }
+      ]
+    },
+    "boxArticles": {
+      "label": "Статті — Бокси",
+      "labelSingular": "Стаття (Бокси)",
+      "group": "catalog",
+      "order": 15,
+      "description": "Статті в розділі «Статті» на тему боксів.",
+      "labelKey": "title",
+      "listFields": [
+        "title",
+        "lead",
+        "published",
+        "order"
+      ],
+      "searchFields": [
+        "title",
+        "lead",
+        "body"
+      ],
+      "filters": [
+        {
+          "name": "published",
+          "label": "Опубліковані",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Стаття показується на сторінці «Статті» в розділі «Бокси». Розділяйте текст на абзаци порожнім рядком. Зніміть «Опубліковано», щоб стаття зникла з сайту, але залишилась у чернетках."
+        },
+        {
+          "name": "title",
+          "label": "Заголовок",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "lead",
+          "label": "Короткий вступ",
+          "type": "textarea",
+          "hint": "1–2 речення, які видно в списку статей."
+        },
+        {
+          "name": "body",
+          "label": "Текст статті",
+          "type": "textarea",
+          "hint": "Абзаци розділяйте порожнім рядком."
+        },
+        {
+          "name": "media",
+          "label": "Фото та відео",
+          "type": "files",
+          "accept": "image/*,video/*"
+        },
+        {
+          "name": "published",
+          "label": "Опубліковано",
+          "type": "boolean",
+          "onLabel": "На сайті",
+          "offLabel": "Чернетка"
+        },
+        {
+          "name": "order",
+          "label": "Порядок",
+          "type": "number",
+          "hint": "Менше число — вище у списку."
+        }
+      ]
+    },
+    "palletArticles": {
+      "label": "Статті — Палети",
+      "labelSingular": "Стаття (Палети)",
+      "group": "catalog",
+      "order": 16,
+      "description": "Статті в розділі «Статті» на тему палет та опту.",
+      "labelKey": "title",
+      "listFields": [
+        "title",
+        "lead",
+        "published",
+        "order"
+      ],
+      "searchFields": [
+        "title",
+        "lead",
+        "body"
+      ],
+      "filters": [
+        {
+          "name": "published",
+          "label": "Опубліковані",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Стаття показується на сторінці «Статті» в розділі «Палети». Абзаци розділяйте порожнім рядком."
+        },
+        {
+          "name": "title",
+          "label": "Заголовок",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "lead",
+          "label": "Короткий вступ",
+          "type": "textarea"
+        },
+        {
+          "name": "body",
+          "label": "Текст статті",
+          "type": "textarea"
+        },
+        {
+          "name": "media",
+          "label": "Фото та відео",
+          "type": "files",
+          "accept": "image/*,video/*"
+        },
+        {
+          "name": "published",
+          "label": "Опубліковано",
+          "type": "boolean",
+          "onLabel": "На сайті",
+          "offLabel": "Чернетка"
+        },
+        {
+          "name": "order",
+          "label": "Порядок",
+          "type": "number"
+        }
+      ]
+    },
+    "faq": {
+      "label": "Часті питання",
+      "labelSingular": "Питання",
+      "group": "catalog",
+      "order": 17,
+      "description": "Питання та відповіді на сторінці «Часті питання» і короткий блок на головній.",
+      "labelKey": "question",
+      "listFields": [
+        "question",
+        "category",
+        "order",
+        "published"
+      ],
+      "searchFields": [
+        "question",
+        "answer"
+      ],
+      "filters": [
+        {
+          "name": "category",
+          "label": "Тема",
+          "type": "select",
+          "options": [
+            {
+              "value": "orders",
+              "label": "Замовлення"
+            },
+            {
+              "value": "delivery",
+              "label": "Доставка"
+            },
+            {
+              "value": "payment",
+              "label": "Оплата"
+            },
+            {
+              "value": "product",
+              "label": "Товар"
+            },
+            {
+              "value": "returns",
+              "label": "Повернення"
+            },
+            {
+              "value": "support",
+              "label": "Підтримка"
+            }
+          ]
+        },
+        {
+          "name": "published",
+          "label": "Опубліковані",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Кожне питання має тему — від неї залежить, у якій групі воно показується на сторінці «Часті питання». «Порядок» задає послідовність усередині теми: менше число — вище. Зніміть «Опубліковано», щоб питання тимчасово зникло з сайту."
+        },
+        {
+          "name": "question",
+          "label": "Питання",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "answer",
+          "label": "Відповідь",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "name": "category",
+          "label": "Тема",
+          "type": "select",
+          "options": [
+            {
+              "value": "orders",
+              "label": "Замовлення"
+            },
+            {
+              "value": "delivery",
+              "label": "Доставка"
+            },
+            {
+              "value": "payment",
+              "label": "Оплата"
+            },
+            {
+              "value": "product",
+              "label": "Товар"
+            },
+            {
+              "value": "returns",
+              "label": "Повернення"
+            },
+            {
+              "value": "support",
+              "label": "Підтримка"
+            }
+          ]
+        },
+        {
+          "name": "order",
+          "label": "Порядок",
+          "type": "number"
+        },
+        {
+          "name": "published",
+          "label": "Опубліковано",
+          "type": "boolean",
+          "onLabel": "На сайті",
+          "offLabel": "Приховане"
+        }
+      ]
+    },
+    "pages": {
+      "label": "Сторінки сайту",
+      "labelSingular": "Сторінка",
+      "group": "catalog",
+      "order": 18,
+      "description": "Тексти сторінок «Про нас», «Доставка та оплата», «Повернення», «Контакти».",
+      "labelKey": "title",
+      "listFields": [
+        "title",
+        "slug",
+        "subtitle"
+      ],
+      "searchFields": [
+        "title",
+        "slug",
+        "subtitle",
+        "body"
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Кожна сторінка має адресу: about, contacts, delivery, returns, rules, privacy, terms, how-to-buy або how-to-sell — саме на неї ведуть посилання в підвалі сайту. Не змінюйте адресу, якщо не впевнені: інакше посилання в підвалі перестане відкривати сторінку."
+        },
+        {
+          "name": "title",
+          "label": "Заголовок сторінки",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "label": "Адреса сторінки",
+          "type": "text",
+          "hint": "about, contacts, delivery, returns, rules, privacy, terms, how-to-buy або how-to-sell."
+        },
+        {
+          "name": "subtitle",
+          "label": "Підзаголовок",
+          "type": "text"
+        },
+        {
+          "name": "body",
+          "label": "Текст сторінки",
+          "type": "textarea",
+          "hint": "Абзаци розділяйте порожнім рядком."
+        },
+        {
+          "name": "order",
+          "label": "Порядок",
+          "type": "number"
+        }
+      ]
+    },
+    "banners": {
+      "label": "Банери",
+      "labelSingular": "Банер",
+      "group": "promotion",
+      "order": 2,
+      "description": "Рекламні банери в полях сторінки та над підвалом.",
+      "labelKey": "title",
+      "listFields": [
+        "imageUrl",
+        "slot",
+        "title",
+        "enabled",
+        "order"
+      ],
+      "searchFields": [
+        "title",
+        "linkUrl"
+      ],
+      "filters": [
+        {
+          "name": "enabled",
+          "label": "Увімкнені",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Банер показується на сайті лише тоді, коли перемикач «Показувати на сайті» увімкнений. Виберіть місце: зліва або справа — вузький банер у полях сторінки (видно на великих екранах), внизу — широкий банер над підвалом. Завантажте картинку й вкажіть посилання — банер відкриватиме його в новій вкладці."
+        },
+        {
+          "name": "slot",
+          "label": "Місце на сайті",
+          "type": "select",
+          "required": true,
+          "options": [
+            {
+              "value": "left",
+              "label": "Зліва — вузький банер у полі сторінки"
+            },
+            {
+              "value": "right",
+              "label": "Справа — вузький банер у полі сторінки"
+            },
+            {
+              "value": "bottom",
+              "label": "Внизу — широкий банер над підвалом"
+            }
+          ]
+        },
+        {
+          "name": "title",
+          "label": "Підпис на банері",
+          "type": "text"
+        },
+        {
+          "name": "imageUrl",
+          "label": "Картинка банера",
+          "type": "image"
+        },
+        {
+          "name": "linkUrl",
+          "label": "Посилання",
+          "type": "text",
+          "hint": "Адреса сторінки або групи, куди веде банер: /catalog?category=boxes або https://t.me/…"
+        },
+        {
+          "name": "enabled",
+          "label": "Показувати на сайті",
+          "type": "boolean",
+          "onLabel": "Показується",
+          "offLabel": "Вимкнений"
+        },
+        {
+          "name": "order",
+          "label": "Порядок",
+          "type": "number"
+        }
+      ]
+    },
+    "sellers": {
+      "label": "Продавці",
+      "labelSingular": "Продавець",
+      "group": "users",
+      "order": 2,
+      "description": "Магазини, які подають заявки на продаж. Тут ви перевіряєте продавця і даєте дозвіл продавати.",
+      "labelKey": "name",
+      "listFields": [
+        "avatarUrl",
+        "name",
+        "city",
+        "phone",
+        "status",
+        "rating",
+        "productsCount"
+      ],
+      "searchFields": [
+        "name",
+        "city",
+        "phone",
+        "description"
+      ],
+      "filters": [
+        {
+          "name": "status",
+          "label": "Статус перевірки",
+          "type": "select",
+          "options": [
+            {
+              "value": "pending",
+              "label": "На перевірці"
+            },
+            {
+              "value": "approved",
+              "label": "Підтверджені"
+            },
+            {
+              "value": "rejected",
+              "label": "Відхилені"
+            }
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Продавець сам реєструється на сайті й заповнює дані магазину. Поки статус «На перевірці», його товари не показуються покупцям. Поставте «Підтверджений» — магазин з’явиться в розділі «Продавці», а продавець зможе додавати товари. «Відхилений» — магазин не показується, а причина видна продавцеві в його кабінеті."
+        },
+        {
+          "name": "name",
+          "label": "Назва магазину",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "label": "Адреса сторінки",
+          "type": "text",
+          "hint": "Латиницею: tekhnosvit. Використовується в посиланні /seller/tekhnosvit."
+        },
+        {
+          "name": "phone",
+          "label": "Телефон продавця",
+          "type": "text",
+          "hint": "Показується покупцям на сторінці магазину."
+        },
+        {
+          "name": "city",
+          "label": "Місто",
+          "type": "text"
+        },
+        {
+          "name": "description",
+          "label": "Про магазин",
+          "type": "textarea"
+        },
+        {
+          "name": "avatarUrl",
+          "label": "Фото магазину",
+          "type": "image"
+        },
+        {
+          "name": "status",
+          "label": "Статус перевірки",
+          "type": "select",
+          "options": [
+            {
+              "value": "pending",
+              "label": "На перевірці"
+            },
+            {
+              "value": "approved",
+              "label": "Підтверджений"
+            },
+            {
+              "value": "rejected",
+              "label": "Відхилений"
+            }
+          ]
+        },
+        {
+          "name": "rejectionReason",
+          "label": "Причина відхилення",
+          "type": "textarea",
+          "hint": "Побачить продавець у своєму кабінеті. Напишіть, що саме виправити."
+        },
+        {
+          "name": "rating",
+          "label": "Рейтинг",
+          "type": "number",
+          "hint": "Рахується автоматично з відгуків покупців."
+        },
+        {
+          "name": "reviewsCount",
+          "label": "Кількість відгуків",
+          "type": "number"
+        },
+        {
+          "name": "productsCount",
+          "label": "Товарів у продажу",
+          "type": "number"
+        },
+        {
+          "name": "userId",
+          "label": "Акаунт продавця (ID)",
+          "type": "text",
+          "hint": "Не змінюйте: за цим ID продавець входить у свій кабінет."
+        }
+      ]
+    },
+    "sellerReviews": {
+      "label": "Відгуки про продавців",
+      "labelSingular": "Відгук",
+      "group": "users",
+      "order": 3,
+      "description": "Відгуки покупців про магазини. Рейтинг продавця рахується з них автоматично.",
+      "labelKey": "buyerName",
+      "listFields": [
+        "sellerId",
+        "buyerName",
+        "rating",
+        "text",
+        "createdAt"
+      ],
+      "searchFields": [
+        "buyerName",
+        "text"
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Відгук залишає покупець на сторінці магазину — один відгук від одного покупця. Видаліть відгук, якщо він порушує правила: рейтинг магазину перерахується сам."
+        },
+        {
+          "name": "sellerId",
+          "label": "Магазин",
+          "type": "select",
+          "from": "sellers",
+          "required": true
+        },
+        {
+          "name": "buyerName",
+          "label": "Ім’я покупця",
+          "type": "text"
+        },
+        {
+          "name": "rating",
+          "label": "Оцінка (1–5)",
+          "type": "number"
+        },
+        {
+          "name": "text",
+          "label": "Текст відгуку",
+          "type": "textarea"
+        },
+        {
+          "name": "orderId",
+          "label": "Номер замовлення (ID)",
+          "type": "text"
+        }
+      ]
+    },
+    "conversations": {
+      "label": "Чати (таблиця)",
+      "labelSingular": "Чат",
+      "group": "communication",
+      "order": 2,
+      "description": "Усі діалоги між покупцями та продавцями. Повний текст листування — у розділі «Повідомлення чатів».",
+      "labelKey": "buyerName",
+      "listFields": [
+        "buyerName",
+        "sellerId",
+        "lastMessageText",
+        "lastMessageAt",
+        "sellerUnread"
+      ],
+      "searchFields": [
+        "buyerName",
+        "lastMessageText"
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Діалог створюється сам, коли покупець натискає «Написати продавцю». Тут ви бачите, хто з ким листується і про що була остання репліка. Самі повідомлення — у розділі «Повідомлення чатів»."
+        },
+        {
+          "name": "buyerName",
+          "label": "Покупець",
+          "type": "text"
+        },
+        {
+          "name": "sellerId",
+          "label": "Магазин",
+          "type": "select",
+          "from": "sellers"
+        },
+        {
+          "name": "lastMessageText",
+          "label": "Останнє повідомлення",
+          "type": "textarea"
+        },
+        {
+          "name": "lastMessageAt",
+          "label": "Коли",
+          "type": "text"
+        },
+        {
+          "name": "buyerUnread",
+          "label": "Не прочитано покупцем",
+          "type": "number"
+        },
+        {
+          "name": "sellerUnread",
+          "label": "Не прочитано продавцем",
+          "type": "number"
+        }
+      ]
+    },
+    "messages": {
+      "label": "Повідомлення (таблиця)",
+      "labelSingular": "Повідомлення",
+      "group": "communication",
+      "order": 3,
+      "description": "Кожне повідомлення листування. Позначка «Заблоковано» означає, що фільтр прибрав із тексту посилання, телефон або нікнейм.",
+      "labelKey": "text",
+      "listFields": [
+        "conversationId",
+        "senderName",
+        "text",
+        "blocked",
+        "createdAt"
+      ],
+      "searchFields": [
+        "text",
+        "senderName"
+      ],
+      "filters": [
+        {
+          "name": "blocked",
+          "label": "Заблоковані фільтром",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Повідомлення зберігаються як є, але посилання, телефони, нікнейми та назви месенджерів фільтр замінює на «•••» ще до збереження. Видаліть повідомлення, якщо воно порушує правила."
+        },
+        {
+          "name": "conversationId",
+          "label": "Чат (ID)",
+          "type": "text"
+        },
+        {
+          "name": "senderName",
+          "label": "Хто написав",
+          "type": "text"
+        },
+        {
+          "name": "senderRole",
+          "label": "Роль",
+          "type": "select",
+          "options": [
+            {
+              "value": "buyer",
+              "label": "Покупець"
+            },
+            {
+              "value": "seller",
+              "label": "Продавець"
+            }
+          ]
+        },
+        {
+          "name": "text",
+          "label": "Текст",
+          "type": "textarea"
+        },
+        {
+          "name": "blocked",
+          "label": "Заблоковано фільтром",
+          "type": "boolean",
+          "onLabel": "Так",
+          "offLabel": "Ні"
+        },
+        {
+          "name": "blockedReason",
+          "label": "Що прибрано",
+          "type": "text"
+        }
+      ]
+    },
+    "locations": {
+      "label": "Міста та регіони",
+      "labelSingular": "Місто",
+      "group": "catalog",
+      "order": 2,
+      "description": "Регіони та міста, які продавці обирають при додаванні товару. Покупець бачить місто на картці товару.",
+      "labelKey": "city",
+      "listFields": [
+        "region",
+        "city",
+        "order"
+      ],
+      "searchFields": [
+        "region",
+        "city"
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Кожен запис — одне місто в певному регіоні. Продавець спочатку обирає регіон, потім місто зі списку. Додавайте нові міста, щоб розширити географію продавців."
+        },
+        {
+          "name": "region",
+          "label": "Регіон / Область",
+          "type": "text",
+          "required": true,
+          "hint": "Наприклад: Київська, Львівська, Одеська."
+        },
+        {
+          "name": "city",
+          "label": "Місто / Населений пункт",
+          "type": "text",
+          "required": true,
+          "hint": "Наприклад: Київ, Львів, Одеса."
+        },
+        {
+          "name": "order",
+          "label": "Порядок",
+          "type": "number",
+          "hint": "Менше число — вище в списку вибору."
+        }
+      ]
+    },
+    "jobApplications": {
+      "label": "Відгуки на вакансії",
+      "labelSingular": "Відгук",
+      "group": "sales",
+      "order": 3,
+      "description": "Кандидати, які відгукнулися на вакансії. Тут видно ім’я, телефон і текст відгуку.",
+      "labelKey": "name",
+      "listFields": [
+        "name",
+        "jobTitle",
+        "phone",
+        "createdAt"
+      ],
+      "searchFields": [
+        "name",
+        "phone",
+        "jobTitle",
+        "message"
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Відгук надходить із форми на сторінці вакансії. Зв’яжіться з кандидатом телефоном або в Telegram — контакти він залишив сам."
+        },
+        {
+          "name": "jobTitle",
+          "label": "Вакансія",
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "label": "Ім’я кандидата",
+          "type": "text"
+        },
+        {
+          "name": "phone",
+          "label": "Телефон",
+          "type": "text"
+        },
+        {
+          "name": "message",
+          "label": "Повідомлення",
+          "type": "textarea"
+        },
+        {
+          "name": "createdAt",
+          "label": "Коли надіслано",
+          "type": "readonly"
+        }
+      ]
+    },
+    "favorites": {
+      "label": "Обрані товари",
+      "labelSingular": "Обранe",
+      "group": "sales",
+      "order": 4,
+      "description": "Товари, які покупці додали в обране. Тільки перегляд — покупці самі керують своїм списком.",
+      "labelKey": "productName",
+      "listFields": [
+        "userId",
+        "productName",
+        "kind",
+        "createdAt"
+      ],
+      "searchFields": [
+        "productName",
+        "userId"
+      ],
+      "fields": [
+        {
+          "name": "userId",
+          "label": "Покупець (ID)",
+          "type": "text"
+        },
+        {
+          "name": "productId",
+          "label": "Товар (ID)",
+          "type": "text"
+        },
+        {
+          "name": "productName",
+          "label": "Назва товару",
+          "type": "text"
+        },
+        {
+          "name": "kind",
+          "label": "Тип",
+          "type": "select",
+          "options": [
+            {
+              "value": "box",
+              "label": "Бокс"
+            },
+            {
+              "value": "pallet",
+              "label": "Палета"
+            }
+          ]
+        },
+        {
+          "name": "createdAt",
+          "label": "Дата додавання",
+          "type": "readonly"
+        }
+      ]
+    },
+    "siteTexts": {
+      "label": "Тексти сайту",
+      "labelSingular": "Текст",
+      "group": "settings",
+      "order": 4,
+      "description": "Усі написи на сайті: шапка, головна, каталог, товар, кошик, кабінет, вхід і реєстрація, статті, питання, сторінки, підвал.",
+      "labelKey": "label",
+      "listFields": [
+        "label",
+        "section",
+        "value"
+      ],
+      "searchFields": [
+        "label",
+        "key",
+        "value",
+        "section"
+      ],
+      "filters": [
+        {
+          "name": "section",
+          "label": "Розділ",
+          "type": "select",
+          "options": [
+            {
+              "value": "Шапка",
+              "label": "Шапка"
+            },
+            {
+              "value": "Слайдер",
+              "label": "Слайдер"
+            },
+            {
+              "value": "Головна",
+              "label": "Головна"
+            },
+            {
+              "value": "Каталог",
+              "label": "Каталог"
+            },
+            {
+              "value": "Товар",
+              "label": "Товар"
+            },
+            {
+              "value": "Кошик",
+              "label": "Кошик"
+            },
+            {
+              "value": "Кабінет",
+              "label": "Кабінет"
+            },
+            {
+              "value": "Вхід і реєстрація",
+              "label": "Вхід і реєстрація"
+            },
+            {
+              "value": "Статті",
+              "label": "Статті"
+            },
+            {
+              "value": "Часті питання",
+              "label": "Часті питання"
+            },
+            {
+              "value": "Сторінки",
+              "label": "Сторінки сайту"
+            },
+            {
+              "value": "Підвал",
+              "label": "Підвал"
+            }
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Тут лежить кожен напис, який бачить відвідувач. Змініть «Текст» — і напис на сайті оновиться одразу. Поле «Ключ» не змінюйте: за ним сайт знаходить потрібний напис."
+        },
+        {
+          "name": "label",
+          "label": "Назва напису",
+          "type": "text",
+          "required": true,
+          "hint": "Підказка для вас: де саме цей напис на сайті."
+        },
+        {
+          "name": "section",
+          "label": "Розділ сайту",
+          "type": "select",
+          "hint": "Група, у якій напис показується в цьому списку.",
+          "options": [
+            {
+              "value": "Шапка",
+              "label": "Шапка"
+            },
+            {
+              "value": "Слайдер",
+              "label": "Слайдер"
+            },
+            {
+              "value": "Головна",
+              "label": "Головна"
+            },
+            {
+              "value": "Каталог",
+              "label": "Каталог"
+            },
+            {
+              "value": "Товар",
+              "label": "Товар"
+            },
+            {
+              "value": "Кошик",
+              "label": "Кошик"
+            },
+            {
+              "value": "Кабінет",
+              "label": "Кабінет"
+            },
+            {
+              "value": "Вхід і реєстрація",
+              "label": "Вхід і реєстрація"
+            },
+            {
+              "value": "Статті",
+              "label": "Статті"
+            },
+            {
+              "value": "Часті питання",
+              "label": "Часті питання"
+            },
+            {
+              "value": "Сторінки",
+              "label": "Сторінки сайту"
+            },
+            {
+              "value": "Підвал",
+              "label": "Підвал"
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "label": "Текст на сайті",
+          "type": "textarea"
+        },
+        {
+          "name": "key",
+          "label": "Ключ (не змінюйте)",
+          "type": "text"
+        }
+      ]
+    },
+    "bannerRequests": {
+      "label": "Заявки на банери",
+      "labelSingular": "Заявка на банер",
+      "group": "promotion",
+      "order": 3,
+      "description": "Заявки користувачів на розміщення банерної реклами з особистого кабінету.",
+      "labelKey": "campaignTitle",
+      "listFields": [
+        "bannerType",
+        "campaignTitle",
+        "duration",
+        "price",
+        "status",
+        "createdAt"
+      ],
+      "searchFields": [
+        "campaignTitle",
+        "userName",
+        "userEmail",
+        "linkUrl"
+      ],
+      "fields": [
+        {
+          "name": "bannerType",
+          "label": "Тип рекламного місця",
+          "type": "text"
+        },
+        {
+          "name": "duration",
+          "label": "Тривалість",
+          "type": "text"
+        },
+        {
+          "name": "price",
+          "label": "Орієнтовна вартість (грн)",
+          "type": "money",
+          "currency": "UAH"
+        },
+        {
+          "name": "campaignTitle",
+          "label": "Назва кампанії",
+          "type": "text"
+        },
+        {
+          "name": "linkUrl",
+          "label": "Посилання",
+          "type": "text"
+        },
+        {
+          "name": "imageUrl",
+          "label": "Креатив (фото)",
+          "type": "image"
+        },
+        {
+          "name": "comment",
+          "label": "Коментар",
+          "type": "textarea"
+        },
+        {
+          "name": "userName",
+          "label": "Користувач",
+          "type": "text"
+        },
+        {
+          "name": "userEmail",
+          "label": "Email",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "label": "Статус",
+          "type": "select",
+          "options": [
+            {
+              "value": "pending",
+              "label": "На перевірці"
+            },
+            {
+              "value": "approved",
+              "label": "Схвалено"
+            },
+            {
+              "value": "rejected",
+              "label": "Відхилено"
+            }
+          ]
+        },
+        {
+          "name": "createdAt",
+          "label": "Створено",
+          "type": "readonly"
+        }
+      ]
+    },
+    "footerLinks": {
+      "label": "Посилання підвалу",
+      "labelSingular": "Посилання",
+      "group": "catalog",
+      "order": 9,
+      "description": "Три колонки внизу сайту: «Інформація», «Користувачам», «Розділи». Пункт можна перейменувати, переставити, вимкнути або додати свій — Footer читає ці рядки й показує їх на всіх сторінках.",
+      "labelKey": "key",
+      "listFields": [
+        "group",
+        "key",
+        "label",
+        "order",
+        "enabled"
+      ],
+      "searchFields": [
+        "key",
+        "label",
+        "href"
+      ],
+      "filters": [
+        {
+          "name": "group",
+          "label": "Колонка",
+          "type": "select",
+          "options": [
+            {
+              "value": "info",
+              "label": "Інформація"
+            },
+            {
+              "value": "users",
+              "label": "Користувачам"
+            },
+            {
+              "value": "sections",
+              "label": "Розділи"
+            }
+          ]
+        },
+        {
+          "name": "enabled",
+          "label": "Увімкнений",
+          "type": "boolean"
+        }
+      ],
+      "fields": [
+        {
+          "name": "hint",
+          "label": "Як це працює",
+          "type": "note",
+          "text": "Підвал — це мапа сайту, тому кожен пункт мусить вести на сторінку, яка відкривається. Адреса починається з «/» (сторінка сайту, наприклад /info/about або /tariffs) або це зовнішній https-, mailto- чи tel-адрес — інші не зберігаються. «Показувати» вимикає пункт, не видаляючи його. Порожній «Свій підпис» означає: показувати підпис із «Текстів сайту» (розділ «Підвал»), тому звичайний текст правте там, а тут — лише порядок, склад і адреси."
+        },
+        {
+          "name": "group",
+          "label": "Колонка",
+          "type": "select",
+          "required": true,
+          "options": [
+            {
+              "value": "info",
+              "label": "Інформація"
+            },
+            {
+              "value": "users",
+              "label": "Користувачам"
+            },
+            {
+              "value": "sections",
+              "label": "Розділи"
+            }
+          ]
+        },
+        {
+          "name": "key",
+          "label": "Ключ (не змінюйте)",
+          "type": "text",
+          "hint": "За ним сайт знаходить пункт: about, rules, tariffs, catalog…"
+        },
+        {
+          "name": "label",
+          "label": "Свій підпис",
+          "type": "text",
+          "hint": "Порожньо — підпис із «Текстів сайту». Заповніть, якщо цей пункт має називатися інакше."
+        },
+        {
+          "name": "href",
+          "label": "Адреса",
+          "type": "text",
+          "hint": "Сторінка сайту (/info/rules, /catalog, /tariffs) або зовнішня адреса (https://…)."
+        },
+        {
+          "name": "order",
+          "label": "Порядок у колонці",
+          "type": "number",
+          "hint": "Менше число — вище. Крок 10 лишає місце вставити пункт між двома."
+        },
+        {
+          "name": "enabled",
+          "label": "Показувати",
+          "type": "boolean",
+          "onLabel": "Показувати",
+          "offLabel": "Приховати"
+        }
+      ]
+    }
+  }
+}
